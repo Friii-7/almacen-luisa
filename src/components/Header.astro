@@ -1,33 +1,58 @@
 ---
 const navLinks = [
   { href: '/', label: 'Inicio' },
-  { href: '/productos', label: 'Productos' },
-  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/#entrenamiento', label: 'Entrenamiento' },
+  { href: '/productos', label: 'Tienda' },
+  { href: '/#luisa', label: 'Luisa' },
+  { href: '/#planes', label: 'Planes' },
   { href: '/contacto', label: 'Contacto' },
 ];
 
 const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
 ---
 
 <header class="header" id="header">
   <div class="container header-inner">
     <a href="/" class="logo">
-      <img src="/logo-training.png" alt="Training — Entrena, supérate, transforma" class="logo-img" width="120" height="56" />
+      <span class="logo-text">TRAINING</span>
     </a>
 
     <nav class="nav" aria-label="Navegación principal">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class:list={['nav-link', { active: currentPath === link.href }]}
-        >
-          {link.label}
-        </a>
-      ))}
+      {navLinks.map((link) => {
+        const isActive = link.href === '/'
+          ? isHome && !Astro.url.hash
+          : link.href.startsWith('/#')
+            ? isHome && Astro.url.hash === link.href.replace('/', '')
+            : currentPath === link.href || currentPath.startsWith(link.href + '/');
+        return (
+          <a
+            href={link.href}
+            class:list={['nav-link', { active: isActive }]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
     </nav>
 
     <div class="header-actions">
-      <a href="/contacto" class="btn btn-primary header-cta">Pedir ahora</a>
+      <a href="/contacto" class="icon-btn" aria-label="Mi cuenta" title="Contacto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <button type="button" class="icon-btn cart-btn" id="cart-toggle" aria-label="Carrito de compras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round"/>
+          <circle cx="9" cy="20" r="1" fill="currentColor"/>
+          <circle cx="18" cy="20" r="1" fill="currentColor"/>
+          <path d="M6 6L5 3H2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </button>
+      <a href="/#entrenamiento" class="btn btn-primary header-cta">Entrena ahora</a>
     </div>
 
     <button class="menu-toggle" aria-label="Abrir menú" id="menu-toggle">
@@ -41,7 +66,7 @@ const currentPath = Astro.url.pathname;
     {navLinks.map((link) => (
       <a href={link.href} class="mobile-nav-link">{link.label}</a>
     ))}
-    <a href="/contacto" class="btn btn-primary" style="margin-top: 1rem;">Pedir ahora</a>
+    <a href="/#entrenamiento" class="btn btn-primary" style="margin-top: 1rem;">Entrena ahora</a>
   </nav>
 </header>
 
@@ -50,7 +75,7 @@ const currentPath = Astro.url.pathname;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(0, 0, 0, 0.88);
+    background: rgba(10, 10, 10, 0.88);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid transparent;
@@ -59,7 +84,7 @@ const currentPath = Astro.url.pathname;
   }
 
   .header.scrolled {
-    background: rgba(0, 0, 0, 0.97);
+    background: rgba(10, 10, 10, 0.97);
     border-bottom-color: var(--color-border);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
   }
@@ -67,8 +92,8 @@ const currentPath = Astro.url.pathname;
   .header-inner {
     display: flex;
     align-items: center;
-    gap: 2rem;
-    height: 80px;
+    gap: 1.5rem;
+    height: 72px;
   }
 
   .logo {
@@ -82,32 +107,38 @@ const currentPath = Astro.url.pathname;
     transform: scale(1.02);
   }
 
-  .logo-img {
-    height: 56px;
-    width: auto;
-    object-fit: contain;
+  .logo-text {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    background: linear-gradient(135deg, var(--color-text), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .nav {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.1rem;
     margin-left: auto;
   }
 
   .nav-link {
-    padding: 0.5rem 1rem;
+    padding: 0.45rem 0.75rem;
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 0.82rem;
+    font-weight: 600;
     color: var(--color-text-muted);
     transition: all var(--transition);
     position: relative;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   .nav-link::after {
     content: '';
     position: absolute;
-    bottom: 4px;
+    bottom: 2px;
     left: 50%;
     width: 0;
     height: 2px;
@@ -128,20 +159,67 @@ const currentPath = Astro.url.pathname;
 
   .nav-link.active::after,
   .nav-link:hover::after {
-    width: 60%;
+    width: 50%;
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     flex-shrink: 0;
-    margin-left: auto;
+  }
+
+  .icon-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .icon-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #000;
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .cart-count.has-items {
+    opacity: 1;
+    transform: scale(1);
   }
 
   .header-cta {
-    font-size: 0.85rem;
-    padding: 0.6rem 1.25rem;
+    font-size: 0.78rem;
+    padding: 0.55rem 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
   .menu-toggle {
@@ -191,17 +269,27 @@ const currentPath = Astro.url.pathname;
 
   .mobile-nav-link {
     padding: 0.75rem 0;
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--color-text-muted);
     border-bottom: 1px solid var(--color-border);
     transition: color var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   .mobile-nav-link:hover {
     color: var(--color-accent);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
+    .nav-link {
+      padding: 0.4rem 0.5rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  @media (max-width: 900px) {
     .nav,
     .header-actions {
       display: none;
@@ -209,10 +297,6 @@ const currentPath = Astro.url.pathname;
 
     .menu-toggle {
       display: flex;
-    }
-
-    .logo-img {
-      height: 48px;
     }
   }
 </style>
@@ -227,7 +311,28 @@ const currentPath = Astro.url.pathname;
     toggle.classList.toggle('open');
   });
 
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      toggle?.classList.remove('open');
+    });
+  });
+
   window.addEventListener('scroll', () => {
     header?.classList.toggle('scrolled', window.scrollY > 20);
   }, { passive: true });
+
+  const CART_KEY = 'training-cart';
+  function updateBadge() {
+    try {
+      const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      const count = cart.reduce((s: number, i: { qty: number }) => s + i.qty, 0);
+      document.querySelectorAll('[data-cart-count]').forEach((el) => {
+        el.textContent = String(count);
+        el.classList.toggle('has-items', count > 0);
+      });
+    } catch { /* ignore */ }
+  }
+  window.addEventListener('cart-updated', updateBadge);
+  updateBadge();
 </script>

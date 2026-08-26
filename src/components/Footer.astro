@@ -2,14 +2,34 @@
 import SocialIcons from './SocialIcons.astro';
 
 const year = new Date().getFullYear();
+
+const footerLinks = [
+  { href: '/#entrenamiento', label: 'Entrenamiento' },
+  { href: '/productos', label: 'Tienda' },
+  { href: '/#luisa', label: 'Luisa' },
+  { href: '/#planes', label: 'Planes' },
+  { href: '/contacto', label: 'Contacto' },
+];
 ---
 
 <footer class="footer">
   <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">TRAINING</span>
+      <p>Entrenamiento personalizado y suplementos deportivos con Luisa.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Enlaces del pie">
+      {footerLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
     <div class="footer-social">
       <SocialIcons size="lg" />
     </div>
-    <p class="footer-copy">© {year} Training</p>
+
+    <p class="footer-copy">© {year} TRAINING — Todos los derechos reservados</p>
   </div>
 </footer>
 
@@ -17,7 +37,7 @@ const year = new Date().getFullYear();
   .footer {
     background: var(--color-surface);
     border-top: 1px solid var(--color-border);
-    margin-top: 3rem;
+    margin-top: 2rem;
     position: relative;
   }
 
@@ -27,25 +47,53 @@ const year = new Date().getFullYear();
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: min(280px, 60%);
+    width: min(320px, 70%);
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-accent), var(--color-accent-2), transparent);
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
   }
 
   .footer-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
-    gap: 1.15rem;
-    padding: 2.75rem 1.5rem 2.25rem;
+    gap: 1.5rem;
+    padding: 3rem 1.5rem 2.25rem;
   }
 
-  .footer-social {
+  .footer-logo {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+  }
+
+  .footer-brand p {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    max-width: 360px;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .footer-nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    width: 100%;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .footer-nav a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-accent);
   }
 
   .footer-social :global(.social-icons) {
@@ -55,8 +103,8 @@ const year = new Date().getFullYear();
 
   .footer-copy {
     color: var(--color-text-muted);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 0.04em;
-    opacity: 0.85;
+    opacity: 0.75;
   }
 </style>

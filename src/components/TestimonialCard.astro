@@ -1,0 +1,115 @@
+---
+import type { TestimonialSlot } from '../data/coach';
+
+interface Props {
+  testimonial: TestimonialSlot;
+  delay?: number;
+}
+
+const { testimonial, delay = 0 } = Astro.props;
+---
+
+<article class="testimonial-card placeholder-card" data-animate data-animate-delay={String(delay)}>
+  <div class="before-after-placeholder" aria-hidden="true">
+    <div class="ba-half">
+      <span>Antes</span>
+    </div>
+    <div class="ba-divider"></div>
+    <div class="ba-half">
+      <span>Después</span>
+    </div>
+  </div>
+  <blockquote>
+    <p class="quote">"{testimonial.quote}"</p>
+    <footer>
+      <cite>{testimonial.name}</cite>
+      <span class="result">{testimonial.result}</span>
+    </footer>
+  </blockquote>
+  <span class="placeholder-tag">Placeholder</span>
+</article>
+
+<style>
+  .testimonial-card {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .testimonial-card:hover {
+    border-color: rgba(212, 255, 0, 0.3);
+  }
+
+  .before-after-placeholder {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    aspect-ratio: 16/9;
+    background: var(--color-surface-2);
+  }
+
+  .ba-half {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    opacity: 0.6;
+  }
+
+  .ba-divider {
+    width: 2px;
+    background: var(--color-accent);
+    opacity: 0.4;
+  }
+
+  blockquote {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .quote {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  cite {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .result {
+    font-size: 0.8rem;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .placeholder-tag {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+  }
+</style>

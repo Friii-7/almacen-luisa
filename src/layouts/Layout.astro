@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ChatBotFloat from '../components/ChatBotFloat.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import CartPanel from '../components/CartPanel.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 import AnimateOnScroll from '../components/AnimateOnScroll.astro';
 
@@ -11,8 +13,8 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Training — Entrenamiento, suplementos, nutrición y tienda fitness.' } = Astro.props;
-const fullTitle = title === 'Inicio' ? 'Training | Entrena · Supérate · Transforma' : `${title} | Training`;
+const { title, description = 'TRAINING — Entrenamiento personalizado con Luisa y suplementos deportivos premium.' } = Astro.props;
+const fullTitle = title === 'Inicio' ? 'TRAINING | Entrena. Evoluciona. Supérate.' : `${title} | TRAINING`;
 ---
 
 <!doctype html>
@@ -21,7 +23,7 @@ const fullTitle = title === 'Inicio' ? 'Training | Entrena · Supérate · Trans
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/logo-training.png" />
+    <link rel="icon" type="image/png" href="/img/logoo2.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -35,7 +37,9 @@ const fullTitle = title === 'Inicio' ? 'Training | Entrena · Supérate · Trans
     </main>
     <Footer />
     <ScrollToTop />
+    <WhatsAppFloat />
     <ChatBotFloat />
+    <CartPanel />
     <AnimateOnScroll />
   </body>
 </html>

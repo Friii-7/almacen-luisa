@@ -1,7 +1,6 @@
 ---
 import type { Product } from '../data/products';
 import { formatPrice, categories } from '../data/products';
-import { whatsappLink } from '../data/social';
 
 interface Props {
   product: Product;
@@ -14,13 +13,17 @@ const discount = product.originalPrice
   : null;
 ---
 
-<article class="product-card">
+<article class="product-card" id={product.id}>
   <div class="product-image">
-    <div class="product-placeholder">
-      <span class="category-icon">
-        {categories.find((c) => c.id === product.category)?.icon ?? '📦'}
-      </span>
-    </div>
+    {product.image ? (
+      <img src={product.image} alt={product.name} loading="lazy" />
+    ) : (
+      <div class="product-placeholder">
+        <span class="category-icon">
+          {categories.find((c) => c.id === product.category)?.icon ?? '📦'}
+        </span>
+      </div>
+    )}
     {product.badge && (
       <span class:list={['badge', product.badge === 'Oferta' ? 'badge-sale' : 'badge-featured']}>
         {product.badge}
@@ -41,21 +44,27 @@ const discount = product.originalPrice
     <p class="product-desc">{product.description}</p>
     <span class="product-weight">{product.weight}</span>
 
-    <div class="product-footer">
-      <div class="product-prices">
-        <span class="price-current">{formatPrice(product.price)}</span>
-        {product.originalPrice && (
-          <span class="price-original">{formatPrice(product.originalPrice)}</span>
-        )}
-      </div>
-      <a
-        href={whatsappLink(`Hola, me interesa: ${product.name} - ${formatPrice(product.price)}`)}
-        class="btn btn-primary btn-sm"
-        target="_blank"
-        rel="noopener"
-      >
-        Pedir
+    <div class="product-prices">
+      <span class="price-current">{formatPrice(product.price)}</span>
+      {product.originalPrice && (
+        <span class="price-original">{formatPrice(product.originalPrice)}</span>
+      )}
+    </div>
+
+    <div class="product-actions">
+      <a href={`/productos#${product.id}`} class="btn btn-outline btn-sm btn-view">
+        Ver producto
       </a>
+      <button
+        type="button"
+        class="btn btn-primary btn-sm btn-cart"
+        data-add-cart
+        data-id={product.id}
+        data-name={product.name}
+        data-price={product.price}
+      >
+        Agregar al carrito
+      </button>
     </div>
   </div>
 </article>
@@ -82,6 +91,18 @@ const discount = product.originalPrice
     position: relative;
     aspect-ratio: 4/3;
     background: var(--color-surface-2);
+    overflow: hidden;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-image img {
+    transform: scale(1.05);
   }
 
   .product-placeholder {
@@ -90,7 +111,7 @@ const discount = product.originalPrice
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--color-surface-2) 0%, #1e1e2e 100%);
+    background: linear-gradient(135deg, var(--color-surface-2) 0%, #1a1a1a 100%);
     transition: transform 0.4s ease;
   }
 
@@ -160,23 +181,15 @@ const discount = product.originalPrice
     font-weight: 600;
   }
 
-  .product-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 0.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border);
-  }
-
   .product-prices {
     display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
   }
 
   .price-current {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: var(--color-accent);
   }
@@ -187,8 +200,31 @@ const discount = product.originalPrice
     text-decoration: line-through;
   }
 
+  .product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
   .btn-sm {
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.82rem;
+    width: 100%;
+  }
+
+  .btn-view {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  .btn-cart {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
   }
 </style>

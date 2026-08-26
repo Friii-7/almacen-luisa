@@ -10,13 +10,14 @@ const filtered = activeCategory === 'todos'
 ---
 
 <Layout
-  title="Productos"
-  description="Catálogo de proteína, creatina, pre-entreno, vitaminas y accesorios de gimnasio."
+  title="Tienda"
+  description="Training Store — Proteínas, creatinas, pre-entrenos, aminoácidos, vitaminas y accesorios deportivos."
 >
   <section class="page-hero">
     <div class="container" data-animate>
-      <h1>Nuestros productos</h1>
-      <p>Explora nuestro catálogo de suplementos deportivos</p>
+      <span class="hero-eyebrow">Training Store</span>
+      <h1>Potencia tus resultados</h1>
+      <p>Suplementos y productos deportivos seleccionados para complementar tu entrenamiento</p>
     </div>
   </section>
 
@@ -44,7 +45,6 @@ const filtered = activeCategory === 'todos'
         })}
       </div>
 
-      <!-- Resultados -->
       <p class="results-count">
         {filtered.length} producto{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}
       </p>
@@ -61,7 +61,7 @@ const filtered = activeCategory === 'todos'
         <div class="empty-state">
           <span>📦</span>
           <h3>No hay productos en esta categoría</h3>
-          <a href="/productos" class="btn btn-primary">Ver todos los productos</a>
+          <a href="/productos" class="btn btn-primary">Ver toda la tienda</a>
         </div>
       )}
     </div>
@@ -70,20 +70,35 @@ const filtered = activeCategory === 'todos'
 
 <style>
   .page-hero {
-    padding: 3rem 0 2rem;
+    padding: 3.5rem 0 2.5rem;
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-surface);
+    background:
+      radial-gradient(ellipse at 30% 0%, rgba(212, 255, 0, 0.06), transparent 55%),
+      var(--color-surface);
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
   }
 
   .page-hero h1 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: 800;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
     margin-bottom: 0.5rem;
   }
 
   .page-hero p {
     color: var(--color-text-muted);
     font-size: 1.05rem;
+    max-width: 520px;
   }
 
   .products-page {
@@ -100,8 +115,8 @@ const filtered = activeCategory === 'todos'
   .filter-btn {
     padding: 0.5rem 1rem;
     border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: 0.82rem;
+    font-weight: 600;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
@@ -153,3 +168,16 @@ const filtered = activeCategory === 'todos'
     color: var(--color-text-muted);
   }
 </style>
+
+<script>
+  const hash = window.location.hash.slice(1);
+  if (hash) {
+    const el = document.getElementById(hash);
+    if (el) {
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+      el.style.outline = '2px solid var(--color-accent)';
+      el.style.outlineOffset = '4px';
+      setTimeout(() => { el.style.outline = ''; el.style.outlineOffset = ''; }, 2500);
+    }
+  }
+</script>

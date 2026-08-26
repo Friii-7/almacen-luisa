@@ -7,10 +7,10 @@
 }
 
 :root {
-  --color-bg: #000000;
-  --color-surface: #0a0a0a;
-  --color-surface-2: #141414;
-  --color-border: #262626;
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-2: #1a1a1a;
+  --color-border: #2a2a2a;
   --color-text: #ffffff;
   --color-text-muted: #9a9a9a;
   --color-accent: #d4ff00;
@@ -111,6 +111,22 @@ img {
   border-color: var(--color-accent);
   color: var(--color-accent);
   transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: none;
+  padding: 0.5rem 0.75rem;
+}
+
+.btn-ghost:hover {
+  color: var(--color-accent);
+  transform: none;
+}
+
+.btn-ghost::after {
+  display: none;
 }
 
 .btn-whatsapp {

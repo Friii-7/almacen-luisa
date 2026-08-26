@@ -1,72 +1,70 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import CoachRoles from '../components/CoachRoles.astro';
+import { coach } from '../data/coach';
+import { coachStats, formatStat } from '../data/site';
+import { whatsappLink } from '../data/social';
 ---
 
 <Layout
-  title="Nosotros"
-  description="Conoce la historia de Training, tu aliado fitness de confianza."
+  title="Luisa"
+  description="Conoce a Luisa, entrenadora personal y fundadora de TRAINING."
 >
   <section class="page-hero">
-    <div class="container">
-      <h1>Sobre nosotros</h1>
-      <p>Pasión por el fitness y compromiso con nuestros clientes</p>
+    <div class="container" data-animate>
+      <span class="hero-eyebrow">{coach.title}</span>
+      <h1>{coach.name}</h1>
+      <CoachRoles />
+      <p>La entrenadora detrás de TRAINING</p>
     </div>
   </section>
 
-  <section class="about-section">
-    <div class="container about-grid">
-      <div class="about-text">
-        <h2>Nuestra historia</h2>
-        <p>
-          <strong>Training</strong> nació con una misión clara: hacer que el fitness
-          deportivos de calidad sean accesibles para todos los que entrenan en el gimnasio.
-          Desde nuestros inicios, nos hemos especializado en proteína, creatina y todo lo
-          que necesitas para alcanzar tus metas fitness.
-        </p>
-        <p>
-          Somos una tienda local con atención personalizada. No solo vendemos productos —
-          asesoramos a cada cliente para que elija el suplemento correcto según su objetivo,
-          ya sea ganar masa muscular, perder grasa o mejorar su rendimiento.
-        </p>
-        <p>
-          Trabajamos exclusivamente con marcas reconocidas y distribuidores autorizados
-          para garantizar que cada producto que vendemos es 100% original.
-        </p>
+  <section class="coach-page">
+    <div class="container coach-layout">
+      <div class="coach-photo" data-animate="left">
+        <ImagePlaceholder
+          src={coach.photoCoach}
+          alt={coach.photoAlt}
+          label="Foto profesional — Luisa"
+          aspect="portrait"
+        />
       </div>
-      <div class="about-visual">
-        <div class="about-card">
-          <span>🎯</span>
-          <h3>Nuestra misión</h3>
-          <p>Empoderar a cada persona que entrena con los mejores suplementos y la mejor asesoría.</p>
-        </div>
-        <div class="about-card">
-          <span>👁️</span>
-          <h3>Nuestra visión</h3>
-          <p>Ser la tienda de suplementos deportivos de referencia en nuestra comunidad.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="coach-content" data-animate="right">
+        <blockquote>"{coach.quote}"</blockquote>
 
-  <section class="values-section">
-    <div class="container">
-      <h2 class="section-title" style="text-align: center;">Nuestros valores</h2>
-      <div class="values-grid">
-        <div class="value-item">
-          <span>🤝</span>
-          <h3>Confianza</h3>
-          <p>Productos originales, precios justos y transparencia total.</p>
+        <div class="stats-row">
+          {coachStats.map((stat) => (
+            <div class="stat-chip">{formatStat(stat)}</div>
+          ))}
         </div>
-        <div class="value-item">
-          <span>💡</span>
-          <h3>Conocimiento</h3>
-          <p>Asesoría basada en experiencia real con suplementación deportiva.</p>
+
+        <div class="info-grid">
+          <div class="info-block">
+            <h3>Experiencia</h3>
+            <p>{coach.experience}</p>
+          </div>
+          <div class="info-block">
+            <h3>Certificaciones</h3>
+            <ul>
+              {coach.certifications.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+          <div class="info-block">
+            <h3>Especialidades</h3>
+            <div class="tags">
+              {coach.specialties.map((s) => <span class="tag">{s}</span>)}
+            </div>
+          </div>
+          <div class="info-block">
+            <h3>Metodología</h3>
+            <p>{coach.methodology}</p>
+          </div>
         </div>
-        <div class="value-item">
-          <span>❤️</span>
-          <h3>Compromiso</h3>
-          <p>Nos importa tu progreso tanto como el nuestro en el gym.</p>
-        </div>
+
+        <a href={whatsappLink('Hola Luisa, quiero entrenar contigo')} class="btn btn-primary" target="_blank" rel="noopener">
+          Entrena conmigo
+        </a>
       </div>
     </div>
   </section>
@@ -74,123 +72,134 @@ import Layout from '../layouts/Layout.astro';
 
 <style>
   .page-hero {
-    padding: 3rem 0 2rem;
+    padding: 3.5rem 0 2.5rem;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-surface);
   }
 
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
+  }
+
   .page-hero h1 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
     margin-bottom: 0.5rem;
   }
 
   .page-hero p {
     color: var(--color-text-muted);
     font-size: 1.05rem;
+    margin-top: 1rem;
   }
 
-  .about-section {
+  .page-hero :global(.coach-roles) {
+    justify-content: center;
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
+
+  .coach-page {
     padding: 4rem 0;
   }
 
-  .about-grid {
+  .coach-layout {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 3rem;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3.5rem;
     align-items: start;
   }
 
-  .about-text h2 {
-    font-size: 1.75rem;
-    font-weight: 800;
-    margin-bottom: 1.25rem;
-    color: var(--color-accent);
-  }
-
-  .about-text p {
+  blockquote {
+    font-size: 1.1rem;
+    line-height: 1.75;
     color: var(--color-text-muted);
-    line-height: 1.8;
-    margin-bottom: 1rem;
-    font-size: 1rem;
+    font-style: italic;
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.25rem;
+    margin-bottom: 2rem;
   }
 
-  .about-visual {
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-chip {
+    padding: 0.6rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-block h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.65rem;
+  }
+
+  .info-block p,
+  .info-block li {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+
+  .info-block ul {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 0.35rem;
   }
 
-  .about-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 1.75rem;
-  }
-
-  .about-card span {
-    font-size: 2rem;
-    display: block;
-    margin-bottom: 0.75rem;
-  }
-
-  .about-card h3 {
-    font-size: 1rem;
+  .info-block li::before {
+    content: '→ ';
+    color: var(--color-accent);
     font-weight: 700;
-    margin-bottom: 0.5rem;
   }
 
-  .about-card p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
-  .values-section {
-    padding: 4rem 0;
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 2rem;
-  }
-
-  .value-item {
-    text-align: center;
-    padding: 2rem 1.5rem;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-  }
-
-  .value-item span {
-    font-size: 2.5rem;
-    display: block;
-    margin-bottom: 1rem;
-  }
-
-  .value-item h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-
-  .value-item p {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
+  .tag {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(212, 255, 0, 0.08);
+    border: 1px solid rgba(212, 255, 0, 0.2);
   }
 
   @media (max-width: 768px) {
-    .about-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .values-grid {
+    .coach-layout,
+    .info-grid {
       grid-template-columns: 1fr;
     }
   }

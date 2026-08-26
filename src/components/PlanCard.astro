@@ -1,0 +1,128 @@
+---
+import type { TrainingPlan } from '../data/plans';
+import { whatsappLink } from '../data/social';
+
+interface Props {
+  plan: TrainingPlan;
+  delay?: number;
+}
+
+const { plan, delay = 0 } = Astro.props;
+const priceLabel = plan.price !== null
+  ? new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(plan.price)
+  : '[Precio pendiente]';
+---
+
+<article class:list={['plan-card', { highlighted: plan.highlighted }]} data-animate data-animate-delay={String(delay)}>
+  {plan.highlighted && <span class="plan-badge">Más popular</span>}
+  <h3 class="plan-name">{plan.name}</h3>
+  <p class="plan-tagline">{plan.tagline}</p>
+  <div class="plan-price">{priceLabel}</div>
+  <ul class="plan-features">
+    {plan.features.map((f) => (
+      <li>{f}</li>
+    ))}
+  </ul>
+  <a
+    href={whatsappLink(`Hola Luisa, me interesa el plan ${plan.name}`)}
+    class:list={['btn', plan.highlighted ? 'btn-primary' : 'btn-outline', 'plan-cta']}
+    target="_blank"
+    rel="noopener"
+  >
+    Consultar plan
+  </a>
+</article>
+
+<style>
+  .plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transition: transform var(--transition-bounce), border-color 0.3s, box-shadow 0.3s;
+    height: 100%;
+  }
+
+  .plan-card.highlighted {
+    border-color: rgba(212, 255, 0, 0.4);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212, 255, 0, 0.08), transparent 60%),
+      var(--color-surface);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .plan-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--color-accent);
+    color: #000;
+  }
+
+  .plan-name {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+  }
+
+  .plan-tagline {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .plan-price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+    flex: 1;
+  }
+
+  .plan-features li {
+    position: relative;
+    padding-left: 1.35rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .plan-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 8px rgba(212, 255, 0, 0.4);
+  }
+
+  .plan-cta {
+    width: 100%;
+    font-size: 0.88rem;
+  }
+</style>

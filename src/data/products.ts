@@ -1,7 +1,7 @@
 export interface Product {
   id: string;
   name: string;
-  category: 'proteina' | 'creatina' | 'pre-entreno' | 'vitaminas' | 'accesorios';
+  category: 'proteina' | 'creatina' | 'pre-entreno' | 'aminoacidos' | 'vitaminas' | 'accesorios';
   price: number;
   originalPrice?: number;
   description: string;
@@ -9,14 +9,17 @@ export interface Product {
   brand: string;
   featured?: boolean;
   badge?: string;
+  /** Ruta de imagen en /public — opcional */
+  image?: string;
 }
 
 export const categories = [
-  { id: 'proteina', label: 'Proteína', icon: '💪' },
-  { id: 'creatina', label: 'Creatina', icon: '⚡' },
-  { id: 'pre-entreno', label: 'Pre-entreno', icon: '🔥' },
-  { id: 'vitaminas', label: 'Vitaminas', icon: '🌿' },
-  { id: 'accesorios', label: 'Accesorios', icon: '🏋️' },
+  { id: 'proteina', label: 'Proteínas', icon: '💪' },
+  { id: 'creatina', label: 'Creatinas', icon: '⚡' },
+  { id: 'pre-entreno', label: 'Pre-entrenos', icon: '🔥' },
+  { id: 'aminoacidos', label: 'Aminoácidos', icon: '🧬' },
+  { id: 'vitaminas', label: 'Vitaminas y bienestar', icon: '🌿' },
+  { id: 'accesorios', label: 'Accesorios deportivos', icon: '🏋️' },
 ] as const;
 
 export const products: Product[] = [
@@ -112,12 +115,11 @@ export const products: Product[] = [
   {
     id: 'bcaa',
     name: 'BCAA 2:1:1 400g',
-    category: 'vitaminas',
+    category: 'aminoacidos',
     price: 72000,
     description: 'Aminoácidos ramificados para recuperación muscular y reducir fatiga.',
     weight: '400 g',
     brand: 'Scivation',
-    featured: true,
   },
   {
     id: 'shaker',
@@ -146,3 +148,9 @@ export function formatPrice(price: number): string {
     minimumFractionDigits: 0,
   }).format(price);
 }
+
+export function getProductById(id: string): Product | undefined {
+  return products.find((p) => p.id === id);
+}
+
+export const featuredProducts = products.filter((p) => p.featured).slice(0, 4);

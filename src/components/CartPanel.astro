@@ -1,0 +1,309 @@
+---
+import { WHATSAPP_NUMBER } from '../data/social';
+---
+
+<div class="cart-panel" id="cart-panel" hidden aria-hidden="true">
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" role="dialog" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button type="button" class="cart-close" id="cart-close" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <p class="cart-empty">Tu carrito está vacío</p>
+    </div>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <div class="cart-total">
+        <span>Total estimado</span>
+        <strong id="cart-total">$0</strong>
+      </div>
+      <a href="#" class="btn btn-whatsapp cart-checkout" id="cart-checkout" target="_blank" rel="noopener">
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .cart-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+  }
+
+  .cart-panel[hidden] {
+    display: none;
+  }
+
+  .cart-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.25s ease;
+  }
+
+  .cart-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(100%, 400px);
+    height: 100%;
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cart-header h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .cart-close {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 0.35rem;
+    border-radius: var(--radius-sm);
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .cart-close:hover {
+    color: var(--color-text);
+    background: var(--color-surface-2);
+  }
+
+  .cart-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+  }
+
+  .cart-empty {
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 0.95rem;
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cart-item-info h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .cart-item-info span {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .cart-item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .cart-item-qty {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .cart-remove {
+    background: none;
+    border: none;
+    color: var(--color-danger);
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .cart-footer {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cart-total span {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .cart-total strong {
+    font-size: 1.25rem;
+    color: var(--color-accent);
+  }
+
+  .cart-checkout {
+    width: 100%;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+</style>
+
+<script define:vars={{ whatsappNumber: WHATSAPP_NUMBER }}>
+  const CART_KEY = 'training-cart';
+  const panel = document.getElementById('cart-panel');
+  const backdrop = document.getElementById('cart-backdrop');
+  const closeBtn = document.getElementById('cart-close');
+  const body = document.getElementById('cart-body');
+  const footer = document.getElementById('cart-footer');
+  const totalEl = document.getElementById('cart-total');
+  const checkout = document.getElementById('cart-checkout');
+
+  function getCart() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCart(items) {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+    window.dispatchEvent(new CustomEvent('cart-updated', { detail: items }));
+  }
+
+  function formatPrice(price) {
+    return new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      minimumFractionDigits: 0,
+    }).format(price);
+  }
+
+  function updateBadge() {
+    const count = getCart().reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll('[data-cart-count]').forEach((el) => {
+      el.textContent = String(count);
+      el.classList.toggle('has-items', count > 0);
+    });
+  }
+
+  function renderCart() {
+    const cart = getCart();
+    if (!body || !footer || !totalEl || !checkout) return;
+
+    if (cart.length === 0) {
+      body.innerHTML = '<p class="cart-empty">Tu carrito está vacío</p>';
+      footer.hidden = true;
+      return;
+    }
+
+    let total = 0;
+    body.innerHTML = cart.map((item) => {
+      const subtotal = item.price * item.qty;
+      total += subtotal;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>${formatPrice(subtotal)}</span>
+          </div>
+          <div class="cart-item-actions">
+            <span class="cart-item-qty">x${item.qty}</span>
+            <button type="button" class="cart-remove" data-remove="${item.id}">Eliminar</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    totalEl.textContent = formatPrice(total);
+    footer.hidden = false;
+
+    const lines = cart.map(
+      (i) => `• ${i.name} x${i.qty} — ${formatPrice(i.price * i.qty)}`
+    );
+    checkout.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola, quiero hacer un pedido:\n\n' + lines.join('\n'))}`;
+
+    body.querySelectorAll('[data-remove]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-remove');
+        saveCart(getCart().filter((i) => i.id !== id));
+        renderCart();
+        updateBadge();
+      });
+    });
+  }
+
+  function openCart() {
+    panel?.removeAttribute('hidden');
+    panel?.setAttribute('aria-hidden', 'false');
+    renderCart();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    panel?.setAttribute('hidden', '');
+    panel?.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('cart-toggle')?.addEventListener('click', openCart);
+  backdrop?.addEventListener('click', closeCart);
+  closeBtn?.addEventListener('click', closeCart);
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add-cart]');
+    if (!btn) return;
+    const { id, name, price } = btn.dataset;
+    if (!id || !name || !price) return;
+
+    const cart = getCart();
+    const existing = cart.find((i) => i.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id, name, price: Number(price), qty: 1 });
+    }
+    saveCart(cart);
+    updateBadge();
+
+    btn.textContent = '¡Agregado!';
+    setTimeout(() => { btn.textContent = 'Agregar al carrito'; }, 1200);
+  });
+
+  window.addEventListener('cart-updated', updateBadge);
+  updateBadge();
+</script>

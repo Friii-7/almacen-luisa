@@ -1,189 +1,138 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { products, categories } from '../data/products';
-
-const featured = products.filter((p) => p.featured);
-
-const services = [
-  {
-    title: 'Entrenamiento',
-    desc: 'Planes personalizados y seguimiento 1:1 para que avances con método, constancia y resultados reales.',
-    href: '/contacto',
-    accent: 'train',
-  },
-  {
-    title: 'Suplementos',
-    desc: 'Proteína, creatina, pre-entreno y más. Productos originales con asesoría incluida.',
-    href: '/productos',
-    accent: 'shop',
-  },
-  {
-    title: 'Nutrición',
-    desc: 'Vitaminas, aminoácidos y todo lo que tu cuerpo necesita para rendir al máximo.',
-    href: '/productos?categoria=vitaminas',
-    accent: 'nutrition',
-  },
-  {
-    title: 'Tienda',
-    desc: 'Accesorios y equipamiento para complementar tu rutina en el gym.',
-    href: '/productos?categoria=accesorios',
-    accent: 'store',
-  },
-];
+import ServiceCard from '../components/ServiceCard.astro';
+import PlanCard from '../components/PlanCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import CoachRoles from '../components/CoachRoles.astro';
+import { featuredProducts, categories } from '../data/products';
+import { trainingServices, homePillars } from '../data/training';
+import { trainingPlans } from '../data/plans';
+import { coach, testimonialSlots } from '../data/coach';
+import { coachStats, formatStat, siteConfig } from '../data/site';
+import { whatsappLink } from '../data/social';
 ---
 
 <Layout title="Inicio">
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero" id="inicio">
     <div class="hero-orbs">
       <div class="orb orb-1"></div>
       <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
     </div>
     <div class="hero-grid-bg"></div>
     <div class="container hero-content">
       <div class="hero-text">
-        <span class="hero-tag animate-hero-in">Entrena · Supérate · Transforma</span>
+        <span class="hero-brand animate-hero-in">{siteConfig.brand}</span>
         <h1 class="animate-hero-in animate-hero-in-delay-1">
-          <span class="brand-line">Training</span>
-          Tu meta fitness, con asesoría inteligente
+          {siteConfig.tagline}
         </h1>
         <p class="animate-hero-in animate-hero-in-delay-2">
-          Entrenamiento privado, suplementos, nutrición y tienda en un solo lugar.
-          Chatea con nuestro asistente y empieza hoy.
+          {siteConfig.description}
         </p>
         <div class="hero-actions animate-hero-in animate-hero-in-delay-3">
-          <a href="/productos" class="btn btn-primary">Ver productos</a>
-          <a href="/contacto" class="btn btn-outline">Entrenamiento privado</a>
+          <a href="/#entrenamiento" class="btn btn-primary">Empieza a entrenar</a>
+          <a href="/productos" class="btn btn-outline">Ir a la tienda</a>
         </div>
       </div>
 
       <div class="hero-visual animate-hero-in animate-hero-in-delay-2">
-        <div class="hero-logo-wrap">
-          <div class="hero-logo-glow"></div>
-          <img src="/logo-training.png" alt="" class="hero-logo" width="280" height="280" aria-hidden="true" />
+        <div class="hero-image-wrap">
+          <ImagePlaceholder
+            label="Foto fitness — mujer y hombre entrenando"
+            aspect="hero"
+            icon="🏋️"
+          />
+          <div class="hero-image-accent"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Servicios -->
-  <section class="section services-section" id="servicios">
+  <!-- Accesos principales -->
+  <section class="section pillars-section">
     <div class="container">
-      <div data-animate>
-        <h2 class="section-title">Todo lo que necesitas</h2>
-        <p class="section-subtitle">Cuatro pilares para acompañarte dentro y fuera del gym</p>
-      </div>
-      <div class="services-grid">
-        {services.map((s, i) => (
-          <a href={s.href} class={`service-block service-${s.accent}`} data-animate data-animate-delay={String(i + 1)}>
-            <span class="service-icon" aria-hidden="true">
-              {s.accent === 'train' && (
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M10 24h6M32 24h6M16 18v12M32 18v12M20 24h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-                  <rect x="8" y="16" width="4" height="16" rx="1.5" fill="currentColor"/>
-                  <rect x="36" y="16" width="4" height="16" rx="1.5" fill="currentColor"/>
-                </svg>
-              )}
-              {s.accent === 'shop' && (
-                <svg viewBox="0 0 48 48" fill="none">
-                  <rect x="14" y="12" width="20" height="26" rx="3" stroke="currentColor" stroke-width="2"/>
-                  <path d="M18 12V10a6 6 0 0112 0v2" stroke="currentColor" stroke-width="2"/>
-                  <path d="M24 22v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-              )}
-              {s.accent === 'nutrition' && (
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M18 10h12v28H18V10z" stroke="currentColor" stroke-width="2"/>
-                  <path d="M22 16h8M22 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M24 6v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              )}
-              {s.accent === 'store' && (
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M12 16h24l-2 20H14L12 16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M18 22v-4a6 6 0 0112 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              )}
-            </span>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-            <span class="service-link">Explorar →</span>
+      <div class="pillars-grid">
+        {homePillars.map((pillar, i) => (
+          <a href={pillar.href} class={`pillar-card pillar-${pillar.accent}`} data-animate data-animate-delay={String(i + 1)}>
+            <span class="pillar-number">0{i + 1}</span>
+            <h2>{pillar.title}</h2>
+            <p>{pillar.description}</p>
+            <span class="pillar-link">Explorar →</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Asistente highlight -->
-  <section class="section assistant-section" id="asistente">
-    <div class="container assistant-grid">
-      <div class="assistant-copy" data-animate="left">
-        <h2 class="section-title">Habla con nuestro asistente</h2>
-        <p class="section-subtitle">
-          Un chat listo para orientarte sobre suplementos, rutinas privadas y pedidos.
-          Ábrelo con el icono flotante y empieza la conversación.
-        </p>
-        <ul class="assistant-points">
-          <li>Recomendaciones según tu objetivo</li>
-          <li>Info de entrenamiento privado</li>
-          <li>Derivación rápida a un asesor humano</li>
-        </ul>
-        <button type="button" class="btn btn-primary" id="open-chatbot-cta">Abrir asistente</button>
-      </div>
-      <div class="assistant-preview" data-animate="right" aria-hidden="true">
-        <div class="preview-window">
-          <div class="preview-top">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <strong>Asistente Training</strong>
-          </div>
-          <div class="preview-body">
-            <div class="preview-msg">Hola, ¿buscas productos o entrenamiento?</div>
-            <div class="preview-msg me">Entrenamiento privado</div>
-            <div class="preview-msg">Perfecto. Te ayudo a agendar tu plan 1:1.</div>
+  <!-- Entrenamiento -->
+  <section class="section training-section" id="entrenamiento">
+    <div class="container">
+      <div class="section-split">
+        <div class="section-copy" data-animate="left">
+          <span class="section-eyebrow">Entrenamiento</span>
+          <h2 class="section-title">Entrena con Luisa</h2>
+          <p class="section-lead">Transforma tu cuerpo. Supera tus límites.</p>
+          <p class="section-text">
+            Programas diseñados para tu nivel, tu ritmo y tus objetivos. Presencial u online,
+            con el acompañamiento que necesitas para avanzar de verdad.
+          </p>
+          <div class="section-actions">
+            <a href={whatsappLink('Hola Luisa, quiero entrenar contigo')} class="btn btn-primary" target="_blank" rel="noopener">
+              Quiero entrenar con Luisa
+            </a>
+            <a href="/#planes" class="btn btn-outline">Ver planes</a>
           </div>
         </div>
+        <div class="section-visual" data-animate="right">
+          <ImagePlaceholder
+            src={coach.photo}
+            alt={coach.photoAlt}
+            label="Foto profesional — Luisa entrenando"
+            aspect="portrait"
+          />
+        </div>
+      </div>
+
+      <div class="services-grid">
+        {trainingServices.map((service, i) => (
+          <ServiceCard service={service} delay={(i % 4) + 1} />
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Categorías -->
-  <section class="section categories-section">
+  <!-- Training Store -->
+  <section class="section store-section" id="tienda">
     <div class="container">
       <div data-animate>
-        <h2 class="section-title">Categorías</h2>
-        <p class="section-subtitle">Encuentra lo que necesitas para tu meta fitness</p>
+        <span class="section-eyebrow">Tienda</span>
+        <h2 class="section-title">Training Store</h2>
+        <p class="section-subtitle">Potencia tus resultados.</p>
       </div>
+
       <div class="categories-grid">
         {categories.map((cat, i) => (
           <a
             href={`/productos?categoria=${cat.id}`}
             class="category-card"
             data-animate
-            data-animate-delay={String((i % 5) + 1)}
+            data-animate-delay={String((i % 6) + 1)}
           >
             <span class="cat-icon">{cat.icon}</span>
             <span class="cat-label">{cat.label}</span>
-            <span class="cat-arrow">→</span>
           </a>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- Productos destacados -->
-  <section class="section featured-section">
-    <div class="container">
-      <div class="section-header" data-animate>
-        <div>
-          <h2 class="section-title">Productos destacados</h2>
-          <p class="section-subtitle" style="margin-bottom: 0;">Los más pedidos por nuestros clientes</p>
-        </div>
-        <a href="/productos" class="btn btn-outline">Ver todos →</a>
+      <div class="featured-header" data-animate>
+        <h3 class="featured-title">Productos destacados</h3>
+        <a href="/productos" class="btn btn-outline">Ver toda la tienda</a>
       </div>
+
       <div class="products-grid">
-        {featured.map((product, i) => (
+        {featuredProducts.map((product, i) => (
           <div data-animate data-animate-delay={String((i % 4) + 1)}>
             <ProductCard product={product} />
           </div>
@@ -192,35 +141,129 @@ const services = [
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
+  <!-- Luisa / Coach -->
+  <section class="section coach-section" id="luisa">
     <div class="container">
-      <div class="cta-inner" data-animate data-animate="scale">
-        <span class="cta-logo" aria-hidden="true">
-          <img src="/logo-training.png" alt="" width="48" height="48" />
-        </span>
-        <h2>¿Listo para empezar?</h2>
-        <p>Chatea con el asistente, agenda entrenamiento privado o pide tus productos hoy.</p>
-        <div class="cta-actions">
-          <button type="button" class="btn btn-primary" id="open-chatbot-cta-bottom">Hablar con el asistente</button>
+      <div class="section-split coach-split">
+        <div class="coach-visual" data-animate="left">
+          <ImagePlaceholder
+            src={coach.photoCoach}
+            alt={coach.photoAlt}
+            label="Foto profesional — Luisa"
+            aspect="portrait"
+          />
+        </div>
+        <div class="coach-copy" data-animate="right">
+          <span class="section-eyebrow">{coach.title}</span>
+          <h2 class="coach-name">{coach.name}</h2>
+          <CoachRoles />
+          <blockquote class="coach-quote">"{coach.quote}"</blockquote>
+
+          <div class="stats-grid">
+            {coachStats.map((stat) => (
+              <div class="stat-item">
+                <span class="stat-value">{formatStat(stat)}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="coach-details">
+            <div class="detail-block">
+              <h4>Experiencia</h4>
+              <p>{coach.experience}</p>
+            </div>
+            <div class="detail-block">
+              <h4>Certificaciones</h4>
+              <ul>
+                {coach.certifications.map((c) => <li>{c}</li>)}
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4>Especialidades</h4>
+              <div class="tags">
+                {coach.specialties.map((s) => (
+                  <span class="tag">{s}</span>
+                ))}
+              </div>
+            </div>
+            <div class="detail-block">
+              <h4>Metodología</h4>
+              <p>{coach.methodology}</p>
+            </div>
+          </div>
+
+          <a href={whatsappLink('Hola Luisa, quiero entrenar contigo')} class="btn btn-primary" target="_blank" rel="noopener">
+            Entrena conmigo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planes -->
+  <section class="section plans-section" id="planes">
+    <div class="container">
+      <div class="text-center" data-animate>
+        <span class="section-eyebrow">Membresías</span>
+        <h2 class="section-title">Planes</h2>
+        <p class="section-subtitle">Elige el nivel de acompañamiento que necesitas</p>
+      </div>
+      <div class="plans-grid">
+        {trainingPlans.map((plan, i) => (
+          <PlanCard plan={plan} delay={i + 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados -->
+  <section class="section results-section" id="resultados">
+    <div class="container">
+      <div class="text-center" data-animate>
+        <span class="section-eyebrow">Transformaciones</span>
+        <h2 class="section-title">Resultados reales</h2>
+        <p class="section-subtitle">
+          Espacio preparado para fotografías de antes/después y testimonios reales de clientes.
+        </p>
+      </div>
+      <div class="testimonials-grid">
+        {testimonialSlots.map((t, i) => (
+          <TestimonialCard testimonial={t} delay={(i % 3) + 1} />
+        ))}
+      </div>
+      <p class="results-note" data-animate>{coach.resultsNote}</p>
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <section class="section final-cta-section">
+    <div class="container">
+      <div class="final-cta" data-animate data-animate="scale">
+        <div class="final-cta-glow"></div>
+        <span class="section-eyebrow light">Da el primer paso</span>
+        <h2>Tu cambio empieza hoy</h2>
+        <p>Da el primer paso y comienza a construir tu mejor versión.</p>
+        <div class="final-cta-actions">
+          <a href={whatsappLink('Hola, quiero empezar mi transformación con TRAINING')} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+            Quiero empezar
+          </a>
+          <a href={whatsappLink()} class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
         </div>
       </div>
     </div>
   </section>
 </Layout>
 
-<script>
-  const openChat = () => document.getElementById('chatbot-toggle')?.click();
-  document.getElementById('open-chatbot-cta')?.addEventListener('click', openChat);
-  document.getElementById('open-chatbot-cta-bottom')?.addEventListener('click', openChat);
-</script>
-
 <style>
+  /* Hero */
   .hero {
     position: relative;
-    padding: 4.5rem 0 3.5rem;
+    padding: 5rem 0 4rem;
     overflow: hidden;
-    min-height: min(88vh, 820px);
+    min-height: min(90vh, 860px);
     display: flex;
     align-items: center;
   }
@@ -229,154 +272,243 @@ const services = [
     position: absolute;
     inset: 0;
     pointer-events: none;
-    overflow: hidden;
   }
 
   .orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.5;
+    filter: blur(90px);
+    opacity: 0.45;
   }
 
   .orb-1 {
-    width: 520px;
-    height: 520px;
-    background: rgba(212, 255, 0, 0.12);
-    top: -12%;
-    right: -8%;
+    width: 500px;
+    height: 500px;
+    background: rgba(212, 255, 0, 0.1);
+    top: -10%;
+    right: -5%;
     animation: floatOrb 12s ease-in-out infinite;
   }
 
   .orb-2 {
-    width: 420px;
-    height: 420px;
-    background: rgba(192, 192, 192, 0.08);
-    bottom: -12%;
-    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.04);
+    bottom: -15%;
+    left: -8%;
     animation: floatOrb 15s ease-in-out infinite reverse;
-  }
-
-  .orb-3 {
-    width: 260px;
-    height: 260px;
-    background: rgba(212, 255, 0, 0.08);
-    top: 42%;
-    left: 38%;
-    animation: floatOrb 10s ease-in-out infinite 2s;
   }
 
   .hero-grid-bg {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse at center, black 28%, transparent 72%);
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 70%);
     pointer-events: none;
   }
 
   .hero-content {
     position: relative;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 2.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
     align-items: center;
   }
 
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    background: rgba(212, 255, 0, 0.08);
-    border: 1px solid rgba(212, 255, 0, 0.25);
-    padding: 0.4rem 0.95rem;
-    border-radius: 999px;
-    font-size: 0.82rem;
+  .hero-brand {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
     color: var(--color-accent);
-    margin-bottom: 1.25rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
     text-transform: uppercase;
   }
 
   .hero-text h1 {
-    font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
     font-weight: 900;
-    line-height: 1.08;
-    margin-bottom: 1.2rem;
-    letter-spacing: -0.035em;
-  }
-
-  .brand-line {
-    display: block;
-    font-size: 0.42em;
-    font-weight: 800;
-    font-style: italic;
-    letter-spacing: 0.08em;
+    line-height: 1.05;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.03em;
     text-transform: uppercase;
-    margin-bottom: 0.55rem;
-    background: linear-gradient(135deg, var(--color-silver), var(--color-accent));
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradientShift 4s ease infinite;
   }
 
   .hero-text p {
     color: var(--color-text-muted);
     font-size: 1.08rem;
-    line-height: 1.7;
-    margin-bottom: 1.75rem;
-    max-width: 460px;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    max-width: 480px;
   }
 
   .hero-actions {
     display: flex;
     gap: 0.85rem;
     flex-wrap: wrap;
-    margin-bottom: 1.75rem;
   }
 
   .hero-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     position: relative;
-    min-height: 280px;
   }
 
-  .hero-logo-wrap {
+  .hero-image-wrap {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
   }
 
-  .hero-logo-glow {
+  .hero-image-accent {
     position: absolute;
-    width: 280px;
-    height: 280px;
+    bottom: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 255, 0, 0.15), transparent 68%);
-    filter: blur(12px);
-    animation: floatOrb 8s ease-in-out infinite;
+    background: var(--color-accent);
+    opacity: 0.15;
+    filter: blur(30px);
+    pointer-events: none;
   }
 
-  .hero-logo {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 280px);
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 8px 32px rgba(212, 255, 0, 0.12));
-  }
-
+  /* Shared section styles */
   .section {
-    padding: 4rem 0;
+    padding: 5rem 0;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-eyebrow.light {
+    color: rgba(212, 255, 0, 0.85);
+  }
+
+  .section-lead {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+  }
+
+  .section-text {
+    color: var(--color-text-muted);
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+    max-width: 520px;
+  }
+
+  .section-actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .text-center {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .text-center .section-subtitle {
+    margin-bottom: 0;
+  }
+
+  .section-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    margin-bottom: 3.5rem;
+  }
+
+  /* Pillars */
+  .pillars-section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .pillar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transition: all var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 255, 0, 0.3);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .pillar-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .pillar-number {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    letter-spacing: 0.1em;
+  }
+
+  .pillar-card h2 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .pillar-card p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .pillar-link {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  /* Training */
+  .training-section {
+    background:
+      radial-gradient(ellipse at 0% 50%, rgba(212, 255, 0, 0.04), transparent 50%),
+      var(--color-bg);
   }
 
   .services-grid {
@@ -385,362 +517,281 @@ const services = [
     gap: 1.25rem;
   }
 
-  .service-block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.75rem 1.5rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--color-border);
-    background:
-      linear-gradient(165deg, rgba(255, 255, 255, 0.03), transparent 40%),
-      var(--color-surface);
-    transition: transform var(--transition-bounce), border-color 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .service-block::after {
-    content: '';
-    position: absolute;
-    inset: auto -20% -40% auto;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 255, 0, 0.12), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-  }
-
-  .service-block:hover {
-    transform: translateY(-6px);
-    border-color: rgba(212, 255, 0, 0.35);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .service-block:hover::after {
-    opacity: 1;
-  }
-
-  .service-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-accent);
-    background: rgba(212, 255, 0, 0.1);
-    margin-bottom: 0.25rem;
-  }
-
-  .service-train .service-icon {
-    color: var(--color-accent);
-    background: rgba(212, 255, 0, 0.1);
-  }
-
-  .service-shop .service-icon,
-  .service-nutrition .service-icon {
-    color: var(--color-accent-2);
-    background: rgba(192, 192, 192, 0.1);
-  }
-
-  .service-store .service-icon {
-    color: var(--color-accent);
-    background: rgba(212, 255, 0, 0.08);
-  }
-
-  .service-icon svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .service-block h3 {
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  .service-block p {
-    color: var(--color-text-muted);
-    font-size: 0.92rem;
-    line-height: 1.65;
-    flex: 1;
-  }
-
-  .service-link {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--color-accent);
-  }
-
-  .assistant-section {
+  /* Store */
+  .store-section {
     background: var(--color-surface);
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
   }
 
-  .assistant-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .assistant-points {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    margin: 0 0 1.75rem;
-  }
-
-  .assistant-points li {
-    position: relative;
-    padding-left: 1.4rem;
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-  }
-
-  .assistant-points li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.45rem;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    box-shadow: 0 0 10px rgba(212, 255, 0, 0.4);
-  }
-
-  .preview-window {
-    background: #0c0c12;
-    border: 1px solid var(--color-border);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: var(--shadow), 0 0 50px rgba(212, 255, 0, 0.08);
-  }
-
-  .preview-top {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--color-border);
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .preview-top .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-border);
-  }
-
-  .preview-top .dot:nth-child(1) { background: #ff4757; }
-  .preview-top .dot:nth-child(2) { background: #ffa502; }
-  .preview-top .dot:nth-child(3) { background: #2ed573; }
-
-  .preview-top strong {
-    margin-left: 0.5rem;
-    font-size: 0.82rem;
-    color: var(--color-text-muted);
-  }
-
-  .preview-body {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    min-height: 220px;
-  }
-
-  .preview-msg {
-    max-width: 85%;
-    padding: 0.7rem 0.9rem;
-    border-radius: 14px 14px 14px 4px;
-    background: var(--color-surface-2);
-    border: 1px solid var(--color-border);
-    font-size: 0.88rem;
-    line-height: 1.45;
-  }
-
-  .preview-msg.me {
-    align-self: flex-end;
-    border-radius: 14px 14px 4px 14px;
-    background: rgba(212, 255, 0, 0.12);
-    border-color: rgba(212, 255, 0, 0.3);
-    color: #000;
-  }
-
   .categories-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 3rem;
   }
 
   .category-card {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    padding: 1.5rem 1rem;
-    background: var(--color-surface);
+    gap: 0.45rem;
+    padding: 1.25rem 0.75rem;
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     transition: all var(--transition-bounce);
     text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .category-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,107,43,0.08), rgba(0,229,176,0.05));
-    opacity: 0;
-    transition: opacity 0.3s ease;
   }
 
   .category-card:hover {
     border-color: var(--color-accent);
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-glow);
   }
 
-  .category-card:hover::before { opacity: 1; }
+  .cat-icon { font-size: 1.75rem; }
+  .cat-label { font-weight: 600; font-size: 0.78rem; line-height: 1.3; }
 
-  .category-card:hover .cat-arrow {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .cat-icon { font-size: 2rem; position: relative; z-index: 1; }
-  .cat-label { font-weight: 600; font-size: 0.9rem; position: relative; z-index: 1; }
-
-  .cat-arrow {
-    font-size: 0.85rem;
-    color: var(--color-accent);
-    opacity: 0;
-    transform: translateX(-8px);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 1;
-  }
-
-  .featured-section {
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .section-header {
+  .featured-header {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
     gap: 1rem;
     flex-wrap: wrap;
   }
 
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .cta-section {
-    padding: 3.5rem 0 1rem;
-  }
-
-  .cta-inner {
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(212, 255, 0, 0.1), transparent 55%),
-      radial-gradient(ellipse at 80% 100%, rgba(192, 192, 192, 0.06), transparent 45%),
-      var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 24px;
-    padding: 3rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    max-width: 720px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .cta-logo {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(212, 255, 0, 0.1);
-    border: 1px solid rgba(212, 255, 0, 0.22);
-    margin-bottom: 1.25rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .cta-logo img {
-    width: 48px;
-    height: auto;
-    object-fit: contain;
-  }
-
-  .cta-inner h2,
-  .cta-inner p,
-  .cta-actions {
-    position: relative;
-    z-index: 1;
-  }
-
-  .cta-inner h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+  .featured-title {
+    font-size: 1.35rem;
     font-weight: 800;
-    margin-bottom: 0.65rem;
     letter-spacing: -0.02em;
   }
 
-  .cta-inner p {
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Coach */
+  .coach-name {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(135deg, var(--color-text), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .coach-quote {
+    font-size: 1.05rem;
+    line-height: 1.75;
     color: var(--color-text-muted);
-    margin-bottom: 1.75rem;
-    font-size: 1.02rem;
-    max-width: 420px;
+    font-style: italic;
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-item {
+    padding: 0.85rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .stat-value {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .coach-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .detail-block h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-block p,
+  .detail-block li {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
     line-height: 1.6;
   }
 
-  .cta-actions {
+  .detail-block ul {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    width: 100%;
+    gap: 0.35rem;
   }
 
-  @media (max-width: 900px) {
+  .detail-block li::before {
+    content: '→ ';
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(212, 255, 0, 0.08);
+    border: 1px solid rgba(212, 255, 0, 0.2);
+    color: var(--color-text);
+  }
+
+  /* Plans */
+  .plans-section {
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(212, 255, 0, 0.05), transparent 50%),
+      var(--color-bg);
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  /* Results */
+  .results-section {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .results-note {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  /* Final CTA */
+  .final-cta-section {
+    padding-bottom: 2rem;
+  }
+
+  .final-cta {
+    position: relative;
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 24px;
+    border: 1px solid var(--color-border);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212, 255, 0, 0.12), transparent 55%),
+      var(--color-surface);
+    overflow: hidden;
+  }
+
+  .final-cta-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 100%, rgba(212, 255, 0, 0.06), transparent 60%);
+    pointer-events: none;
+  }
+
+  .final-cta h2 {
+    position: relative;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .final-cta p {
+    position: relative;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .final-cta-actions {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-lg {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
     .hero-content,
-    .assistant-grid {
+    .section-split,
+    .coach-split {
       grid-template-columns: 1fr;
     }
 
-    .services-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .hero-visual { order: -1; min-height: 220px; }
+    .hero-visual { order: -1; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
     .categories-grid { grid-template-columns: repeat(3, 1fr); }
-    .hero { min-height: auto; }
+    .plans-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
   }
 
-  @media (max-width: 500px) {
-    .categories-grid { grid-template-columns: repeat(2, 1fr); }
-    .services-grid { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    .hero { min-height: auto; padding: 3.5rem 0 2.5rem; }
+    .section { padding: 3.5rem 0; }
+    .services-grid,
+    .products-grid,
+    .categories-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .hero-actions,
+    .section-actions,
+    .final-cta-actions { flex-direction: column; }
+    .hero-actions .btn,
+    .section-actions .btn,
+    .final-cta-actions .btn { width: 100%; }
   }
 </style>
