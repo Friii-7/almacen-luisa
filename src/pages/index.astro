@@ -1,17 +1,746 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, categories } from '../data/products';
 
+const featured = products.filter((p) => p.featured);
+
+const services = [
+  {
+    title: 'Entrenamiento',
+    desc: 'Planes personalizados y seguimiento 1:1 para que avances con método, constancia y resultados reales.',
+    href: '/contacto',
+    accent: 'train',
+  },
+  {
+    title: 'Suplementos',
+    desc: 'Proteína, creatina, pre-entreno y más. Productos originales con asesoría incluida.',
+    href: '/productos',
+    accent: 'shop',
+  },
+  {
+    title: 'Nutrición',
+    desc: 'Vitaminas, aminoácidos y todo lo que tu cuerpo necesita para rendir al máximo.',
+    href: '/productos?categoria=vitaminas',
+    accent: 'nutrition',
+  },
+  {
+    title: 'Tienda',
+    desc: 'Accesorios y equipamiento para complementar tu rutina en el gym.',
+    href: '/productos?categoria=accesorios',
+    accent: 'store',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Inicio">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-tag animate-hero-in">Entrena · Supérate · Transforma</span>
+        <h1 class="animate-hero-in animate-hero-in-delay-1">
+          <span class="brand-line">Training</span>
+          Tu meta fitness, con asesoría inteligente
+        </h1>
+        <p class="animate-hero-in animate-hero-in-delay-2">
+          Entrenamiento privado, suplementos, nutrición y tienda en un solo lugar.
+          Chatea con nuestro asistente y empieza hoy.
+        </p>
+        <div class="hero-actions animate-hero-in animate-hero-in-delay-3">
+          <a href="/productos" class="btn btn-primary">Ver productos</a>
+          <a href="/contacto" class="btn btn-outline">Entrenamiento privado</a>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-hero-in animate-hero-in-delay-2">
+        <div class="hero-logo-wrap">
+          <div class="hero-logo-glow"></div>
+          <img src="/logo-training.png" alt="" class="hero-logo" width="280" height="280" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="section services-section" id="servicios">
+    <div class="container">
+      <div data-animate>
+        <h2 class="section-title">Todo lo que necesitas</h2>
+        <p class="section-subtitle">Cuatro pilares para acompañarte dentro y fuera del gym</p>
+      </div>
+      <div class="services-grid">
+        {services.map((s, i) => (
+          <a href={s.href} class={`service-block service-${s.accent}`} data-animate data-animate-delay={String(i + 1)}>
+            <span class="service-icon" aria-hidden="true">
+              {s.accent === 'train' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M10 24h6M32 24h6M16 18v12M32 18v12M20 24h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="8" y="16" width="4" height="16" rx="1.5" fill="currentColor"/>
+                  <rect x="36" y="16" width="4" height="16" rx="1.5" fill="currentColor"/>
+                </svg>
+              )}
+              {s.accent === 'shop' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="14" y="12" width="20" height="26" rx="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M18 12V10a6 6 0 0112 0v2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M24 22v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              )}
+              {s.accent === 'nutrition' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M18 10h12v28H18V10z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M22 16h8M22 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M24 6v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              )}
+              {s.accent === 'store' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M12 16h24l-2 20H14L12 16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M18 22v-4a6 6 0 0112 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              )}
+            </span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="service-link">Explorar →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Asistente highlight -->
+  <section class="section assistant-section" id="asistente">
+    <div class="container assistant-grid">
+      <div class="assistant-copy" data-animate="left">
+        <h2 class="section-title">Habla con nuestro asistente</h2>
+        <p class="section-subtitle">
+          Un chat listo para orientarte sobre suplementos, rutinas privadas y pedidos.
+          Ábrelo con el icono flotante y empieza la conversación.
+        </p>
+        <ul class="assistant-points">
+          <li>Recomendaciones según tu objetivo</li>
+          <li>Info de entrenamiento privado</li>
+          <li>Derivación rápida a un asesor humano</li>
+        </ul>
+        <button type="button" class="btn btn-primary" id="open-chatbot-cta">Abrir asistente</button>
+      </div>
+      <div class="assistant-preview" data-animate="right" aria-hidden="true">
+        <div class="preview-window">
+          <div class="preview-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <strong>Asistente Training</strong>
+          </div>
+          <div class="preview-body">
+            <div class="preview-msg">Hola, ¿buscas productos o entrenamiento?</div>
+            <div class="preview-msg me">Entrenamiento privado</div>
+            <div class="preview-msg">Perfecto. Te ayudo a agendar tu plan 1:1.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="section categories-section">
+    <div class="container">
+      <div data-animate>
+        <h2 class="section-title">Categorías</h2>
+        <p class="section-subtitle">Encuentra lo que necesitas para tu meta fitness</p>
+      </div>
+      <div class="categories-grid">
+        {categories.map((cat, i) => (
+          <a
+            href={`/productos?categoria=${cat.id}`}
+            class="category-card"
+            data-animate
+            data-animate-delay={String((i % 5) + 1)}
+          >
+            <span class="cat-icon">{cat.icon}</span>
+            <span class="cat-label">{cat.label}</span>
+            <span class="cat-arrow">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos destacados -->
+  <section class="section featured-section">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <div>
+          <h2 class="section-title">Productos destacados</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">Los más pedidos por nuestros clientes</p>
+        </div>
+        <a href="/productos" class="btn btn-outline">Ver todos →</a>
+      </div>
+      <div class="products-grid">
+        {featured.map((product, i) => (
+          <div data-animate data-animate-delay={String((i % 4) + 1)}>
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner" data-animate data-animate="scale">
+        <span class="cta-logo" aria-hidden="true">
+          <img src="/logo-training.png" alt="" width="48" height="48" />
+        </span>
+        <h2>¿Listo para empezar?</h2>
+        <p>Chatea con el asistente, agenda entrenamiento privado o pide tus productos hoy.</p>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-primary" id="open-chatbot-cta-bottom">Hablar con el asistente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const openChat = () => document.getElementById('chatbot-toggle')?.click();
+  document.getElementById('open-chatbot-cta')?.addEventListener('click', openChat);
+  document.getElementById('open-chatbot-cta-bottom')?.addEventListener('click', openChat);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 4.5rem 0 3.5rem;
+    overflow: hidden;
+    min-height: min(88vh, 820px);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+  }
+
+  .orb-1 {
+    width: 520px;
+    height: 520px;
+    background: rgba(212, 255, 0, 0.12);
+    top: -12%;
+    right: -8%;
+    animation: floatOrb 12s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 420px;
+    height: 420px;
+    background: rgba(192, 192, 192, 0.08);
+    bottom: -12%;
+    left: -10%;
+    animation: floatOrb 15s ease-in-out infinite reverse;
+  }
+
+  .orb-3 {
+    width: 260px;
+    height: 260px;
+    background: rgba(212, 255, 0, 0.08);
+    top: 42%;
+    left: 38%;
+    animation: floatOrb 10s ease-in-out infinite 2s;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 28%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(212, 255, 0, 0.08);
+    border: 1px solid rgba(212, 255, 0, 0.25);
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--color-accent);
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.035em;
+  }
+
+  .brand-line {
+    display: block;
+    font-size: 0.42em;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+    background: linear-gradient(135deg, var(--color-silver), var(--color-accent));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  .hero-text p {
+    color: var(--color-text-muted);
+    font-size: 1.08rem;
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+    max-width: 460px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 280px;
+  }
+
+  .hero-logo-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .hero-logo-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 255, 0, 0.15), transparent 68%);
+    filter: blur(12px);
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+
+  .hero-logo {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 280px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 32px rgba(212, 255, 0, 0.12));
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .service-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.03), transparent 40%),
+      var(--color-surface);
+    transition: transform var(--transition-bounce), border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-block::after {
+    content: '';
+    position: absolute;
+    inset: auto -20% -40% auto;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 255, 0, 0.12), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .service-block:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 255, 0, 0.35);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .service-block:hover::after {
+    opacity: 1;
+  }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    background: rgba(212, 255, 0, 0.1);
+    margin-bottom: 0.25rem;
+  }
+
+  .service-train .service-icon {
+    color: var(--color-accent);
+    background: rgba(212, 255, 0, 0.1);
+  }
+
+  .service-shop .service-icon,
+  .service-nutrition .service-icon {
+    color: var(--color-accent-2);
+    background: rgba(192, 192, 192, 0.1);
+  }
+
+  .service-store .service-icon {
+    color: var(--color-accent);
+    background: rgba(212, 255, 0, 0.08);
+  }
+
+  .service-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .service-block h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .service-block p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .service-link {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .assistant-section {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .assistant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .assistant-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0 0 1.75rem;
+  }
+
+  .assistant-points li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .assistant-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 10px rgba(212, 255, 0, 0.4);
+  }
+
+  .preview-window {
+    background: #0c0c12;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow), 0 0 50px rgba(212, 255, 0, 0.08);
+  }
+
+  .preview-top {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .preview-top .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-border);
+  }
+
+  .preview-top .dot:nth-child(1) { background: #ff4757; }
+  .preview-top .dot:nth-child(2) { background: #ffa502; }
+  .preview-top .dot:nth-child(3) { background: #2ed573; }
+
+  .preview-top strong {
+    margin-left: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+
+  .preview-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-height: 220px;
+  }
+
+  .preview-msg {
+    max-width: 85%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 14px 14px 14px 4px;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .preview-msg.me {
+    align-self: flex-end;
+    border-radius: 14px 14px 4px 14px;
+    background: rgba(212, 255, 0, 0.12);
+    border-color: rgba(212, 255, 0, 0.3);
+    color: #000;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: all var(--transition-bounce);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .category-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,107,43,0.08), rgba(0,229,176,0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .category-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .category-card:hover::before { opacity: 1; }
+
+  .category-card:hover .cat-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .cat-icon { font-size: 2rem; position: relative; z-index: 1; }
+  .cat-label { font-weight: 600; font-size: 0.9rem; position: relative; z-index: 1; }
+
+  .cat-arrow {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .featured-section {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .cta-section {
+    padding: 3.5rem 0 1rem;
+  }
+
+  .cta-inner {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212, 255, 0, 0.1), transparent 55%),
+      radial-gradient(ellipse at 80% 100%, rgba(192, 192, 192, 0.06), transparent 45%),
+      var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 255, 0, 0.1);
+    border: 1px solid rgba(212, 255, 0, 0.22);
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-logo img {
+    width: 48px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .cta-inner h2,
+  .cta-inner p,
+  .cta-actions {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-inner h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.02em;
+  }
+
+  .cta-inner p {
+    color: var(--color-text-muted);
+    margin-bottom: 1.75rem;
+    font-size: 1.02rem;
+    max-width: 420px;
+    line-height: 1.6;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .hero-content,
+    .assistant-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-visual { order: -1; min-height: 220px; }
+    .categories-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero { min-height: auto; }
+  }
+
+  @media (max-width: 500px) {
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>

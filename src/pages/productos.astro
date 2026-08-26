@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, categories } from '../data/products';
+
+const activeCategory = Astro.url.searchParams.get('categoria') ?? 'todos';
+const filtered = activeCategory === 'todos'
+  ? products
+  : products.filter((p) => p.category === activeCategory);
+---
+
+<Layout
+  title="Productos"
+  description="Catálogo de proteína, creatina, pre-entreno, vitaminas y accesorios de gimnasio."
+>
+  <section class="page-hero">
+    <div class="container" data-animate>
+      <h1>Nuestros productos</h1>
+      <p>Explora nuestro catálogo de suplementos deportivos</p>
+    </div>
+  </section>
+
+  <section class="products-page">
+    <div class="container">
+      <div class="filters" role="tablist" aria-label="Filtrar por categoría" data-animate>
+        <a
+          href="/productos"
+          class:list={['filter-btn', { active: activeCategory === 'todos' }]}
+          role="tab"
+        >
+          Todos ({products.length})
+        </a>
+        {categories.map((cat) => {
+          const count = products.filter((p) => p.category === cat.id).length;
+          return (
+            <a
+              href={`/productos?categoria=${cat.id}`}
+              class:list={['filter-btn', { active: activeCategory === cat.id }]}
+              role="tab"
+            >
+              {cat.icon} {cat.label} ({count})
+            </a>
+          );
+        })}
+      </div>
+
+      <!-- Resultados -->
+      <p class="results-count">
+        {filtered.length} producto{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}
+      </p>
+
+      {filtered.length > 0 ? (
+        <div class="products-grid">
+          {filtered.map((product, i) => (
+            <div data-animate data-animate-delay={String((i % 4) + 1)}>
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <span>📦</span>
+          <h3>No hay productos en esta categoría</h3>
+          <a href="/productos" class="btn btn-primary">Ver todos los productos</a>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+  }
+
+  .products-page {
+    padding: 2.5rem 0 4rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    transition: all var(--transition-bounce);
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+    transform: translateY(-2px);
+  }
+
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--color-accent), #b8e600);
+    border-color: var(--color-accent);
+    color: #000;
+    box-shadow: 0 4px 12px rgba(212, 255, 0, 0.25);
+  }
+
+  .results-count {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .empty-state span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state h3 {
+    margin-bottom: 1.5rem;
+    color: var(--color-text-muted);
+  }
+</style>

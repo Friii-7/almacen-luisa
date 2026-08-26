@@ -1,0 +1,194 @@
+---
+import type { Product } from '../data/products';
+import { formatPrice, categories } from '../data/products';
+import { whatsappLink } from '../data/social';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const categoryLabel = categories.find((c) => c.id === product.category)?.label ?? product.category;
+const discount = product.originalPrice
+  ? Math.round((1 - product.price / product.originalPrice) * 100)
+  : null;
+---
+
+<article class="product-card">
+  <div class="product-image">
+    <div class="product-placeholder">
+      <span class="category-icon">
+        {categories.find((c) => c.id === product.category)?.icon ?? '📦'}
+      </span>
+    </div>
+    {product.badge && (
+      <span class:list={['badge', product.badge === 'Oferta' ? 'badge-sale' : 'badge-featured']}>
+        {product.badge}
+      </span>
+    )}
+    {discount && !product.badge && (
+      <span class="badge badge-sale">-{discount}%</span>
+    )}
+  </div>
+
+  <div class="product-body">
+    <div class="product-meta">
+      <span class="badge badge-category">{categoryLabel}</span>
+      <span class="product-brand">{product.brand}</span>
+    </div>
+
+    <h3 class="product-name">{product.name}</h3>
+    <p class="product-desc">{product.description}</p>
+    <span class="product-weight">{product.weight}</span>
+
+    <div class="product-footer">
+      <div class="product-prices">
+        <span class="price-current">{formatPrice(product.price)}</span>
+        {product.originalPrice && (
+          <span class="price-original">{formatPrice(product.originalPrice)}</span>
+        )}
+      </div>
+      <a
+        href={whatsappLink(`Hola, me interesa: ${product.name} - ${formatPrice(product.price)}`)}
+        class="btn btn-primary btn-sm"
+        target="_blank"
+        rel="noopener"
+      >
+        Pedir
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all var(--transition-bounce);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .product-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow), var(--shadow-glow);
+  }
+
+  .product-image {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: var(--color-surface-2);
+  }
+
+  .product-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-surface-2) 0%, #1e1e2e 100%);
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-placeholder {
+    transform: scale(1.05);
+  }
+
+  .category-icon {
+    font-size: 3rem;
+    opacity: 0.6;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .product-card:hover .category-icon {
+    transform: scale(1.2) rotate(-5deg);
+    opacity: 0.9;
+  }
+
+  .product-image .badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .product-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.5rem;
+  }
+
+  .product-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .product-brand {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .product-name {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-weight {
+    font-size: 0.8rem;
+    color: var(--color-accent-2);
+    font-weight: 600;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .product-prices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .price-current {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--color-accent);
+  }
+
+  .price-original {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+  }
+
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+</style>

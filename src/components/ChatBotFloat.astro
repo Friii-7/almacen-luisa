@@ -1,0 +1,442 @@
+---
+import { whatsappLink } from '../data/social';
+---
+
+<div class="chatbot-root" id="chatbot-root">
+  <div class="chatbot-panel" id="chatbot-panel" hidden aria-hidden="true">
+    <div class="chatbot-panel-header">
+      <div class="chatbot-avatar" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="10" y="14" width="28" height="24" rx="8" fill="currentColor" opacity="0.2"/>
+          <rect x="12" y="16" width="24" height="20" rx="6" stroke="currentColor" stroke-width="2"/>
+          <circle cx="20" cy="26" r="2.5" fill="currentColor"/>
+          <circle cx="28" cy="26" r="2.5" fill="currentColor"/>
+          <path d="M19 32h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24 8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="7" r="2.5" fill="currentColor"/>
+          <path d="M10 24H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M42 24h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="chatbot-meta">
+        <strong>Asistente Training</strong>
+        <span class="chatbot-status"><span class="status-dot"></span> En línea</span>
+      </div>
+      <button type="button" class="chatbot-close" id="chatbot-close" aria-label="Cerrar chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="msg bot">
+        <p>¡Hola! Soy el asistente de Training.</p>
+      </div>
+      <div class="msg bot">
+        <p>Puedo ayudarte con productos, entrenamiento privado o una consulta rápida.</p>
+      </div>
+      <div class="msg bot suggestions">
+        <button type="button" data-suggest="productos">Ver productos</button>
+        <button type="button" data-suggest="entrenamiento">Entrenamiento privado</button>
+        <button type="button" data-suggest="asesoria">Hablar con un asesor</button>
+      </div>
+    </div>
+
+    <div class="chatbot-footer">
+      <p class="chatbot-hint">Vista previa — el chat completo llega pronto</p>
+      <a href={whatsappLink('Hola, me interesa saber más sobre Training')} class="btn btn-whatsapp chatbot-wa" target="_blank" rel="noopener">
+        Continuar por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="chatbot-fab"
+    id="chatbot-toggle"
+    aria-label="Abrir asistente virtual"
+    aria-expanded="false"
+    aria-controls="chatbot-panel"
+    title="Asistente virtual"
+  >
+    <span class="pulse-ring"></span>
+    <span class="pulse-ring delay"></span>
+    <svg class="robot-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <rect x="10" y="14" width="28" height="24" rx="8" fill="currentColor" opacity="0.15"/>
+      <rect x="12" y="16" width="24" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="20" cy="26" r="2.8" fill="currentColor"/>
+      <circle cx="28" cy="26" r="2.8" fill="currentColor"/>
+      <path d="M19 32h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M24 8v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="24" cy="7" r="2.8" fill="currentColor"/>
+      <path d="M10 24H6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M42 24h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <span class="fab-tooltip">Pregúntame</span>
+  </button>
+</div>
+
+<style>
+  .chatbot-root {
+    position: fixed;
+    bottom: 1.75rem;
+    right: 1.75rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.85rem;
+  }
+
+  .chatbot-fab {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-accent) 0%, #b8e600 55%, var(--color-accent-2) 100%);
+    background-size: 180% 180%;
+    box-shadow: 0 4px 24px rgba(212, 255, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fabFloat 3s ease-in-out infinite, gradientShift 6s ease infinite;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+
+  .chatbot-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 32px rgba(212, 255, 0, 0.4);
+  }
+
+  .chatbot-fab[aria-expanded='true'] {
+    animation: none;
+    background: var(--color-surface-2);
+    color: var(--color-accent);
+    border: 1px solid var(--color-border);
+  }
+
+  .robot-icon {
+    width: 30px;
+    height: 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent);
+    animation: pulseRing 2s ease-out infinite;
+    pointer-events: none;
+  }
+
+  .pulse-ring.delay {
+    animation-delay: 1s;
+  }
+
+  .chatbot-fab[aria-expanded='true'] .pulse-ring {
+    display: none;
+  }
+
+  .fab-tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid var(--color-border);
+    opacity: 0;
+    transform: translateX(8px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: var(--shadow);
+  }
+
+  .chatbot-fab:hover .fab-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .chatbot-panel {
+    width: min(360px, calc(100vw - 2rem));
+    background: rgba(17, 17, 24, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow), 0 0 60px rgba(212, 255, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: min(520px, calc(100vh - 8rem));
+    animation: panelIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chatbot-panel[hidden] {
+    display: none;
+  }
+
+  .chatbot-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1rem 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    background: linear-gradient(180deg, rgba(212, 255, 0, 0.08), transparent);
+  }
+
+  .chatbot-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(212, 255, 0, 0.12);
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .chatbot-avatar svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .chatbot-meta {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .chatbot-meta strong {
+    font-size: 0.95rem;
+  }
+
+  .chatbot-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--color-accent-2);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent-2);
+    box-shadow: 0 0 8px rgba(212, 255, 0, 0.6);
+    animation: statusBlink 2s ease-in-out infinite;
+  }
+
+  .chatbot-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+  }
+
+  .chatbot-close:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+
+  .chatbot-close svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .chatbot-messages {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .msg {
+    max-width: 92%;
+  }
+
+  .msg.bot p {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: 14px 14px 14px 4px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.88rem;
+    color: var(--color-text);
+    line-height: 1.5;
+  }
+
+  .msg.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    max-width: 100%;
+  }
+
+  .msg.suggestions button {
+    border: 1px solid rgba(212, 255, 0, 0.3);
+    background: rgba(212, 255, 0, 0.08);
+    color: var(--color-accent);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: inherit;
+  }
+
+  .msg.suggestions button:hover {
+    background: rgba(212, 255, 0, 0.15);
+    border-color: var(--color-accent);
+  }
+
+  .chatbot-footer {
+    padding: 0.85rem 1rem 1rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .chatbot-hint {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .chatbot-wa {
+    width: 100%;
+    font-size: 0.85rem;
+    padding: 0.7rem 1rem;
+  }
+
+  @keyframes fabFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes pulseRing {
+    0% { transform: scale(1); opacity: 0.75; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+
+  @keyframes statusBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  @keyframes panelIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (max-width: 500px) {
+    .chatbot-root {
+      bottom: 1.25rem;
+      right: 1.25rem;
+    }
+
+    .chatbot-fab {
+      width: 54px;
+      height: 54px;
+    }
+
+    .fab-tooltip {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chatbot-fab,
+    .pulse-ring,
+    .status-dot {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('chatbot-root');
+  const toggle = document.getElementById('chatbot-toggle');
+  const panel = document.getElementById('chatbot-panel');
+  const closeBtn = document.getElementById('chatbot-close');
+  const messages = document.getElementById('chatbot-messages');
+
+  const replies = {
+    productos: 'Tenemos proteína, creatina, pre-entreno y más. Puedes ver el catálogo en Productos o pedirme una recomendación por WhatsApp.',
+    entrenamiento: 'Ofrecemos planes de entrenamiento privado adaptados a tu meta. Escríbenos y agendamos una asesoría.',
+    asesoria: 'Con gusto. Usa el botón de WhatsApp abajo y un asesor te responde en minutos.',
+  };
+
+  function setOpen(open) {
+    if (!panel || !toggle) return;
+    panel.hidden = !open;
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    setOpen(!open);
+  });
+
+  closeBtn?.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!root || !panel || panel.hidden) return;
+    if (!root.contains(e.target)) setOpen(false);
+  });
+
+  messages?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-suggest]');
+    if (!btn || !messages) return;
+    const key = btn.dataset.suggest || '';
+    const text = replies[key];
+    if (!text) return;
+
+    const user = document.createElement('div');
+    user.className = 'msg user';
+    user.style.alignSelf = 'flex-end';
+    user.style.marginLeft = 'auto';
+    user.innerHTML = `<p style="background:rgba(212,255,0,0.15);border:1px solid rgba(212,255,0,0.3);border-radius:14px 14px 4px 14px;padding:0.7rem 0.9rem;font-size:0.88rem;color:#000;">${btn.textContent}</p>`;
+
+    const bot = document.createElement('div');
+    bot.className = 'msg bot';
+    bot.innerHTML = `<p>${text}</p>`;
+
+    messages.append(user, bot);
+    messages.scrollTop = messages.scrollHeight;
+  });
+</script>

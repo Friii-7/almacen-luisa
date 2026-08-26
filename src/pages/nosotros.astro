@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Nosotros"
+  description="Conoce la historia de Training, tu aliado fitness de confianza."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Sobre nosotros</h1>
+      <p>Pasión por el fitness y compromiso con nuestros clientes</p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2>Nuestra historia</h2>
+        <p>
+          <strong>Training</strong> nació con una misión clara: hacer que el fitness
+          deportivos de calidad sean accesibles para todos los que entrenan en el gimnasio.
+          Desde nuestros inicios, nos hemos especializado en proteína, creatina y todo lo
+          que necesitas para alcanzar tus metas fitness.
+        </p>
+        <p>
+          Somos una tienda local con atención personalizada. No solo vendemos productos —
+          asesoramos a cada cliente para que elija el suplemento correcto según su objetivo,
+          ya sea ganar masa muscular, perder grasa o mejorar su rendimiento.
+        </p>
+        <p>
+          Trabajamos exclusivamente con marcas reconocidas y distribuidores autorizados
+          para garantizar que cada producto que vendemos es 100% original.
+        </p>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <span>🎯</span>
+          <h3>Nuestra misión</h3>
+          <p>Empoderar a cada persona que entrena con los mejores suplementos y la mejor asesoría.</p>
+        </div>
+        <div class="about-card">
+          <span>👁️</span>
+          <h3>Nuestra visión</h3>
+          <p>Ser la tienda de suplementos deportivos de referencia en nuestra comunidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="container">
+      <h2 class="section-title" style="text-align: center;">Nuestros valores</h2>
+      <div class="values-grid">
+        <div class="value-item">
+          <span>🤝</span>
+          <h3>Confianza</h3>
+          <p>Productos originales, precios justos y transparencia total.</p>
+        </div>
+        <div class="value-item">
+          <span>💡</span>
+          <h3>Conocimiento</h3>
+          <p>Asesoría basada en experiencia real con suplementación deportiva.</p>
+        </div>
+        <div class="value-item">
+          <span>❤️</span>
+          <h3>Compromiso</h3>
+          <p>Nos importa tu progreso tanto como el nuestro en el gym.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+  }
+
+  .about-section {
+    padding: 4rem 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+    color: var(--color-accent);
+  }
+
+  .about-text p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+
+  .about-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .about-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+
+  .about-card span {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .about-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .about-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .values-section {
+    padding: 4rem 0;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .value-item {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .value-item span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .value-item h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .value-item p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
