@@ -637,8 +637,22 @@ import { whatsappLink } from '../data/social';
     .categories-grid { grid-template-columns: 1fr; }
     .stats-grid { grid-template-columns: 1fr; }
     .section-actions,
-    .final-cta-actions { flex-direction: column; }
+    .final-cta-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
     .section-actions .btn,
-    .final-cta-actions .btn { width: 100%; }
+    .final-cta-actions .btn {
+      width: auto;
+      max-width: 100%;
+      align-self: flex-start;
+    }
+
+    .btn-lg {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+    }
   }
 </style>

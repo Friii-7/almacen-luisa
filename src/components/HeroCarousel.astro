@@ -223,6 +223,13 @@ const slides = heroSlides.map((slide) => ({
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
     align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-text {
+    min-width: 0;
+    width: 100%;
   }
 
   .hero-brand {
@@ -410,19 +417,79 @@ const slides = heroSlides.map((slide) => ({
     .hero {
       min-height: auto;
       padding: 3.5rem 0 2.5rem;
+      overflow-x: clip;
+    }
+
+    .hero-track {
+      min-height: auto;
+    }
+
+    .hero-content {
+      gap: 1.25rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(1.65rem, 7vw, 2.1rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-text p {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
     }
 
     .hero-actions {
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      width: 100%;
     }
 
     .hero-actions :global(.btn) {
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      padding: 0.55rem 0.4rem;
+      font-size: 0.72rem;
+      line-height: 1.25;
+      border-radius: 8px;
+    }
+
+    .hero-image-wrap {
+      overflow: hidden;
+    }
+
+    .hero-image-accent {
+      right: 0;
+      bottom: 0;
+      width: 72px;
+      height: 72px;
+    }
+
+    .hero-controls {
+      margin-top: 1.25rem;
+      width: 100%;
+    }
+
+    .hero-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
       width: 100%;
     }
 
     .hero-dot {
       min-width: 0;
-      flex: 1 1 calc(50% - 0.35rem);
+      width: 100%;
+      flex: unset;
+      padding: 0.5rem 0.75rem 0.65rem;
+      text-align: center;
+    }
+
+    .hero-dot-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
     }
 
     .hero-nav {

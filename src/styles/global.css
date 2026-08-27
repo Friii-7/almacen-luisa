@@ -58,6 +58,12 @@ img {
   padding: 0 1.5rem;
 }
 
+@media (max-width: 600px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
 /* ── Buttons ── */
 .btn {
   display: inline-flex;
@@ -145,6 +151,20 @@ img {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .btn-outline {
+    border-width: 1.5px;
+  }
 }
 
 /* ── Typography ── */
