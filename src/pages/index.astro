@@ -4,51 +4,19 @@ import ProductCard from '../components/ProductCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import PlanCard from '../components/PlanCard.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import CoachRoles from '../components/CoachRoles.astro';
 import { featuredProducts, categories } from '../data/products';
 import { trainingServices, homePillars } from '../data/training';
 import { trainingPlans } from '../data/plans';
 import { coach, testimonialSlots } from '../data/coach';
-import { coachStats, formatStat, siteConfig } from '../data/site';
+import { coachStats, formatStat } from '../data/site';
 import { whatsappLink } from '../data/social';
 ---
 
 <Layout title="Inicio">
-  <!-- Hero -->
-  <section class="hero" id="inicio">
-    <div class="hero-orbs">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-    </div>
-    <div class="hero-grid-bg"></div>
-    <div class="container hero-content">
-      <div class="hero-text">
-        <span class="hero-brand animate-hero-in">{siteConfig.brand}</span>
-        <h1 class="animate-hero-in animate-hero-in-delay-1">
-          {siteConfig.tagline}
-        </h1>
-        <p class="animate-hero-in animate-hero-in-delay-2">
-          {siteConfig.description}
-        </p>
-        <div class="hero-actions animate-hero-in animate-hero-in-delay-3">
-          <a href="/#entrenamiento" class="btn btn-primary">Empieza a entrenar</a>
-          <a href="/productos" class="btn btn-outline">Ir a la tienda</a>
-        </div>
-      </div>
-
-      <div class="hero-visual animate-hero-in animate-hero-in-delay-2">
-        <div class="hero-image-wrap">
-          <ImagePlaceholder
-            label="Foto fitness — mujer y hombre entrenando"
-            aspect="hero"
-            icon="🏋️"
-          />
-          <div class="hero-image-accent"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <HeroCarousel />
 
   <!-- Accesos principales -->
   <section class="section pillars-section">
@@ -258,122 +226,6 @@ import { whatsappLink } from '../data/social';
 </Layout>
 
 <style>
-  /* Hero */
-  .hero {
-    position: relative;
-    padding: 5rem 0 4rem;
-    overflow: hidden;
-    min-height: min(90vh, 860px);
-    display: flex;
-    align-items: center;
-  }
-
-  .hero-orbs {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.45;
-  }
-
-  .orb-1 {
-    width: 500px;
-    height: 500px;
-    background: rgba(212, 255, 0, 0.1);
-    top: -10%;
-    right: -5%;
-    animation: floatOrb 12s ease-in-out infinite;
-  }
-
-  .orb-2 {
-    width: 400px;
-    height: 400px;
-    background: rgba(255, 255, 255, 0.04);
-    bottom: -15%;
-    left: -8%;
-    animation: floatOrb 15s ease-in-out infinite reverse;
-  }
-
-  .hero-grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-content {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .hero-brand {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-    color: var(--color-accent);
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-  }
-
-  .hero-text h1 {
-    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-    font-weight: 900;
-    line-height: 1.05;
-    margin-bottom: 1.25rem;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-  }
-
-  .hero-text p {
-    color: var(--color-text-muted);
-    font-size: 1.08rem;
-    line-height: 1.75;
-    margin-bottom: 2rem;
-    max-width: 480px;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 0.85rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-visual {
-    position: relative;
-  }
-
-  .hero-image-wrap {
-    position: relative;
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .hero-image-accent {
-    position: absolute;
-    bottom: -20px;
-    right: -20px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    opacity: 0.15;
-    filter: blur(30px);
-    pointer-events: none;
-  }
-
   /* Shared section styles */
   .section {
     padding: 5rem 0;
@@ -765,13 +617,11 @@ import { whatsappLink } from '../data/social';
 
   /* Responsive */
   @media (max-width: 1024px) {
-    .hero-content,
     .section-split,
     .coach-split {
       grid-template-columns: 1fr;
     }
 
-    .hero-visual { order: -1; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .products-grid { grid-template-columns: repeat(2, 1fr); }
     .categories-grid { grid-template-columns: repeat(3, 1fr); }
@@ -781,16 +631,13 @@ import { whatsappLink } from '../data/social';
   }
 
   @media (max-width: 600px) {
-    .hero { min-height: auto; padding: 3.5rem 0 2.5rem; }
     .section { padding: 3.5rem 0; }
     .services-grid,
     .products-grid,
     .categories-grid { grid-template-columns: 1fr; }
     .stats-grid { grid-template-columns: 1fr; }
-    .hero-actions,
     .section-actions,
     .final-cta-actions { flex-direction: column; }
-    .hero-actions .btn,
     .section-actions .btn,
     .final-cta-actions .btn { width: 100%; }
   }

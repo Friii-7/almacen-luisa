@@ -34,6 +34,7 @@ export const products: Product[] = [
     brand: 'Gold Standard',
     featured: true,
     badge: 'Más vendido',
+    image: '/img/products/proteina.png',
   },
   {
     id: 'whey-isolate-1kg',
@@ -44,6 +45,7 @@ export const products: Product[] = [
     weight: '1 kg',
     brand: 'MuscleTech',
     featured: true,
+    image: '/img/products/proteina.png',
   },
   {
     id: 'caseina-908g',
@@ -53,6 +55,7 @@ export const products: Product[] = [
     description: 'Proteína de liberación lenta. Perfecta para tomar antes de dormir y recuperación nocturna.',
     weight: '908 g',
     brand: 'Optimum',
+    image: '/img/products/proteina.png',
   },
   {
     id: 'creatina-monohidrato',
@@ -65,6 +68,7 @@ export const products: Product[] = [
     brand: 'Cellucor',
     featured: true,
     badge: 'Oferta',
+    image: '/img/products/creatina.png',
   },
   {
     id: 'creatina-hcl',
@@ -74,6 +78,7 @@ export const products: Product[] = [
     description: 'Creatina en cápsulas de fácil digestión. Sin necesidad de fase de carga.',
     weight: '120 caps',
     brand: 'Kaged',
+    image: '/img/products/creatina.png',
   },
   {
     id: 'pre-c4',
@@ -84,6 +89,7 @@ export const products: Product[] = [
     weight: '195 g',
     brand: 'Cellucor',
     featured: true,
+    image: '/img/products/pre-entreno.png',
   },
   {
     id: 'pre-ghost',
@@ -93,6 +99,7 @@ export const products: Product[] = [
     description: 'Fórmula transparente con ingredientes patentados. Sabor Warheads Sour Watermelon.',
     weight: '270 g',
     brand: 'Ghost',
+    image: '/img/products/pre-entreno.png',
   },
   {
     id: 'multivitamin',
@@ -102,6 +109,7 @@ export const products: Product[] = [
     description: 'Complejo vitamínico diseñado para atletas. Con zinc, magnesio y vitamina D.',
     weight: '90 tabs',
     brand: 'Optimum',
+    image: '/img/products/vitaminas.png',
   },
   {
     id: 'omega-3',
@@ -111,6 +119,7 @@ export const products: Product[] = [
     description: 'Ácidos grasos esenciales para salud cardiovascular y articulaciones.',
     weight: '180 caps',
     brand: 'NOW Foods',
+    image: '/img/products/vitaminas.png',
   },
   {
     id: 'bcaa',
@@ -120,6 +129,7 @@ export const products: Product[] = [
     description: 'Aminoácidos ramificados para recuperación muscular y reducir fatiga.',
     weight: '400 g',
     brand: 'Scivation',
+    image: '/img/products/aminoacidos.png',
   },
   {
     id: 'shaker',
@@ -129,6 +139,7 @@ export const products: Product[] = [
     description: 'Shaker con compartimento para suplementos. Libre de BPA.',
     weight: '700 ml',
     brand: 'Training',
+    image: '/img/products/accesorios.png',
   },
   {
     id: 'guantes',
@@ -138,6 +149,7 @@ export const products: Product[] = [
     description: 'Guantes acolchados con agarre antideslizante. Tallas S, M, L.',
     weight: '—',
     brand: 'Harbinger',
+    image: '/img/products/accesorios.png',
   },
 ];
 
