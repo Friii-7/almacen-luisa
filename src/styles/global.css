@@ -7,23 +7,32 @@
 }
 
 :root {
-  --color-bg: #0a0a0a;
-  --color-surface: #111111;
-  --color-surface-2: #1a1a1a;
+  /* Identidad PDF: dark / fitness premium */
+  --color-bg: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-2: #141414;
   --color-border: #2a2a2a;
   --color-text: #ffffff;
-  --color-text-muted: #9a9a9a;
-  --color-accent: #d4ff00;
-  --color-accent-hover: #e8ff4d;
+  --color-text-muted: #8a8a8a;
+  --color-text-dim: #4a4a4a;
+  --color-accent: #ccff00;
+  --color-accent-hover: #d9ff33;
+  --color-accent-deep: #a8d600;
+  --color-accent-rgb: 204, 255, 0;
   --color-accent-2: #c0c0c0;
   --color-silver: #e8e8e8;
-  --color-danger: #ff4757;
+  /* Colores funcionales (categorías / estados) */
+  --color-meta: #e67e22;
+  --color-shared: #9b59b6;
+  --color-warn: #f1c40f;
+  --color-danger: #e74c3c;
+  --color-deload: #3498db;
   --font-sans: 'Outfit', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Outfit', 'Arial Black', Impact, sans-serif;
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 40px rgba(212, 255, 0, 0.12);
+  --shadow-glow: 0 0 40px rgba(var(--color-accent-rgb), 0.14);
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -96,15 +105,15 @@ img {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--color-accent) 0%, #b8e600 100%);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-deep) 100%);
   color: #000;
   font-weight: 700;
-  box-shadow: 0 4px 16px rgba(212, 255, 0, 0.25);
+  box-shadow: 0 4px 16px rgba(var(--color-accent-rgb), 0.25);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(var(--color-accent-rgb), 0.4);
 }
 
 .btn-outline {
@@ -199,7 +208,7 @@ img {
 }
 
 .badge-featured {
-  background: linear-gradient(135deg, var(--color-accent), #b8e600);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-deep));
   color: #000;
 }
 

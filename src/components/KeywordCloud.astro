@@ -1,0 +1,248 @@
+---
+import { keywordCloud, protocolHighlights, focusAreas, programMeta } from '../data/brand';
+
+const maxWeight = Math.max(...keywordCloud.map((k) => k.weight));
+---
+
+<section class="keywords-section" id="enfoque" aria-labelledby="keywords-heading">
+  <div class="container">
+    <div class="keywords-intro" data-animate>
+      <span class="section-eyebrow">Enfoque TRAINING</span>
+      <h2 class="section-title" id="keywords-heading">
+        Tren inferior pesado.<br />
+        <span class="accent-line">Espalda alta + hombro.</span>
+      </h2>
+      <p class="section-subtitle keywords-lead">
+        {programMeta.block} · {programMeta.duration} · {programMeta.sessions} · {programMeta.level}.
+        Periodización desde adaptación hasta pico de MRV y deload.
+      </p>
+    </div>
+
+    <div class="protocol-strip" data-animate>
+      {protocolHighlights.map((item) => (
+        <div class="protocol-chip">
+          <strong>{item.label}</strong>
+          <span>{item.detail}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="word-cloud" data-animate="scale" role="list" aria-label="Conceptos clave del protocolo">
+      {keywordCloud.map((item, i) => {
+        const scale = 0.72 + (item.weight / maxWeight) * 0.88;
+        const isHero = item.weight >= 9;
+        const isStrong = item.weight >= 7;
+        return (
+          <span
+            class:list={['cloud-word', { 'is-hero': isHero, 'is-strong': isStrong && !isHero }]}
+            role="listitem"
+            style={`--w: ${scale}; --i: ${i}`}
+            data-animate
+            data-animate-delay={String((i % 5) + 1)}
+          >
+            {item.label}
+          </span>
+        );
+      })}
+    </div>
+
+    <div class="focus-grid">
+      {focusAreas.map((area, i) => (
+        <article class="focus-block" data-animate data-animate-delay={String(i + 1)}>
+          <h3>{area.title}</h3>
+          <p>{area.description}</p>
+          <div class="focus-tags">
+            {area.tags.map((tag) => (
+              <span class="focus-tag">{tag}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .keywords-section {
+    padding: 5rem 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(var(--color-accent-rgb), 0.08), transparent 45%),
+      radial-gradient(ellipse at 90% 80%, rgba(var(--color-accent-rgb), 0.04), transparent 40%),
+      var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .keywords-intro {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .keywords-intro .section-title {
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .accent-line {
+    color: var(--color-accent);
+  }
+
+  .keywords-lead {
+    margin-bottom: 0;
+  }
+
+  .protocol-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .protocol-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--color-accent);
+    background: linear-gradient(90deg, rgba(var(--color-accent-rgb), 0.08), transparent);
+  }
+
+  .protocol-chip strong {
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .protocol-chip span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+    max-width: 920px;
+    margin: 0 auto 3.5rem;
+    padding: 2rem 1rem;
+  }
+
+  .cloud-word {
+    font-family: var(--font-display);
+    font-size: calc(0.72rem * var(--w));
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    line-height: 1.2;
+    transition: color var(--transition), transform var(--transition), text-shadow var(--transition);
+    animation: cloudFloat 6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.12s);
+  }
+
+  .cloud-word.is-strong {
+    color: var(--color-text);
+    font-weight: 850;
+  }
+
+  .cloud-word.is-hero {
+    color: var(--color-accent);
+    text-shadow: 0 0 28px rgba(var(--color-accent-rgb), 0.35);
+  }
+
+  .cloud-word:hover {
+    color: var(--color-accent);
+    transform: scale(1.06);
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .focus-block h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.65rem;
+  }
+
+  .focus-block p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .focus-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .focus-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.65rem;
+    color: var(--color-accent);
+    border: 1px solid rgba(var(--color-accent-rgb), 0.35);
+    background: rgba(var(--color-accent-rgb), 0.06);
+  }
+
+  @keyframes cloudFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cloud-word {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .protocol-strip,
+    .focus-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .keywords-section {
+      padding: 3.5rem 0;
+    }
+
+    .protocol-strip,
+    .focus-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .word-cloud {
+      gap: 0.45rem 0.65rem;
+      padding: 1.25rem 0.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cloud-word {
+      font-size: calc(0.62rem * var(--w));
+    }
+  }
+</style>

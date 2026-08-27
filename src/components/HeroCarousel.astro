@@ -161,7 +161,7 @@ const slides = heroSlides.map((slide) => ({
   .orb-1 {
     width: 500px;
     height: 500px;
-    background: rgba(212, 255, 0, 0.1);
+    background: rgba(var(--color-accent-rgb), 0.1);
     top: -10%;
     right: -5%;
     animation: floatOrb 12s ease-in-out infinite;
@@ -345,9 +345,9 @@ const slides = heroSlides.map((slide) => ({
   }
 
   .hero-nav:hover {
-    border-color: rgba(212, 255, 0, 0.45);
+    border-color: rgba(var(--color-accent-rgb), 0.45);
     color: var(--color-accent);
-    background: rgba(212, 255, 0, 0.08);
+    background: rgba(var(--color-accent-rgb), 0.08);
   }
 
   .hero-dots {
@@ -387,14 +387,14 @@ const slides = heroSlides.map((slide) => ({
     height: 2px;
     width: 0%;
     background: var(--color-accent);
-    box-shadow: 0 0 12px rgba(212, 255, 0, 0.6);
+    box-shadow: 0 0 12px rgba(var(--color-accent-rgb), 0.6);
     transition: width linear;
   }
 
   .hero-dot.is-active {
-    border-color: rgba(212, 255, 0, 0.35);
+    border-color: rgba(var(--color-accent-rgb), 0.35);
     color: var(--color-text);
-    background: rgba(212, 255, 0, 0.06);
+    background: rgba(var(--color-accent-rgb), 0.06);
   }
 
   .hero-dot.is-active .hero-dot-progress {

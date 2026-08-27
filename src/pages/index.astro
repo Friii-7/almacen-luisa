@@ -7,6 +7,7 @@ import TestimonialCard from '../components/TestimonialCard.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import CoachRoles from '../components/CoachRoles.astro';
+import KeywordCloud from '../components/KeywordCloud.astro';
 import { featuredProducts, categories } from '../data/products';
 import { trainingServices, homePillars } from '../data/training';
 import { trainingPlans } from '../data/plans';
@@ -34,6 +35,8 @@ import { whatsappLink } from '../data/social';
     </div>
   </section>
 
+  <KeywordCloud />
+
   <!-- Entrenamiento -->
   <section class="section training-section" id="entrenamiento">
     <div class="container">
@@ -41,10 +44,10 @@ import { whatsappLink } from '../data/social';
         <div class="section-copy" data-animate="left">
           <span class="section-eyebrow">Entrenamiento</span>
           <h2 class="section-title">Entrena con Luisa</h2>
-          <p class="section-lead">Transforma tu cuerpo. Supera tus límites.</p>
+          <p class="section-lead">Hipertrofia. Fuerza. Densidad.</p>
           <p class="section-text">
-            Programas diseñados para tu nivel, tu ritmo y tus objetivos. Presencial u online,
-            con el acompañamiento que necesitas para avanzar de verdad.
+            Protocolos periodizados con foco en tren inferior pesado y espalda alta + hombro.
+            Progresión controlada por RPE/RIR, presencial u online.
           </p>
           <div class="section-actions">
             <a href={whatsappLink('Hola Luisa, quiero entrenar contigo')} class="btn btn-primary" target="_blank" rel="noopener">
@@ -206,7 +209,7 @@ import { whatsappLink } from '../data/social';
   <!-- CTA Final -->
   <section class="section final-cta-section">
     <div class="container">
-      <div class="final-cta" data-animate data-animate="scale">
+      <div class="final-cta" data-animate="scale">
         <div class="final-cta-glow"></div>
         <span class="section-eyebrow light">Da el primer paso</span>
         <h2>Tu cambio empieza hoy</h2>
@@ -242,7 +245,7 @@ import { whatsappLink } from '../data/social';
   }
 
   .section-eyebrow.light {
-    color: rgba(212, 255, 0, 0.85);
+    color: rgba(var(--color-accent-rgb), 0.85);
   }
 
   .section-lead {
@@ -322,7 +325,7 @@ import { whatsappLink } from '../data/social';
 
   .pillar-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(212, 255, 0, 0.3);
+    border-color: rgba(var(--color-accent-rgb), 0.3);
     box-shadow: var(--shadow-glow);
   }
 
@@ -359,7 +362,7 @@ import { whatsappLink } from '../data/social';
   /* Training */
   .training-section {
     background:
-      radial-gradient(ellipse at 0% 50%, rgba(212, 255, 0, 0.04), transparent 50%),
+      radial-gradient(ellipse at 0% 50%, rgba(var(--color-accent-rgb), 0.04), transparent 50%),
       var(--color-bg);
   }
 
@@ -518,15 +521,15 @@ import { whatsappLink } from '../data/social';
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 600;
-    background: rgba(212, 255, 0, 0.08);
-    border: 1px solid rgba(212, 255, 0, 0.2);
+    background: rgba(var(--color-accent-rgb), 0.08);
+    border: 1px solid rgba(var(--color-accent-rgb), 0.2);
     color: var(--color-text);
   }
 
   /* Plans */
   .plans-section {
     background:
-      radial-gradient(ellipse at 100% 0%, rgba(212, 255, 0, 0.05), transparent 50%),
+      radial-gradient(ellipse at 100% 0%, rgba(var(--color-accent-rgb), 0.05), transparent 50%),
       var(--color-bg);
   }
 
@@ -569,7 +572,7 @@ import { whatsappLink } from '../data/social';
     border-radius: 24px;
     border: 1px solid var(--color-border);
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(212, 255, 0, 0.12), transparent 55%),
+      radial-gradient(ellipse at 50% 0%, rgba(var(--color-accent-rgb), 0.12), transparent 55%),
       var(--color-surface);
     overflow: hidden;
   }
@@ -577,7 +580,7 @@ import { whatsappLink } from '../data/social';
   .final-cta-glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 100%, rgba(212, 255, 0, 0.06), transparent 60%);
+    background: radial-gradient(circle at 50% 100%, rgba(var(--color-accent-rgb), 0.06), transparent 60%);
     pointer-events: none;
   }
 

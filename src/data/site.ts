@@ -2,9 +2,9 @@
 
 export const siteConfig = {
   brand: 'TRAINING',
-  tagline: 'Entrena. Evoluciona. Supérate.',
+  tagline: 'Fuerza. Hipertrofia. Evolución.',
   description:
-    'Entrenamiento personalizado, acompañamiento profesional y productos seleccionados para llevar tus resultados al siguiente nivel.',
+    'Protocolos de entrenamiento avanzado con Luisa Gonzales: tren inferior, espalda alta y hombro. Periodización, seguimiento y productos para potenciar tus resultados.',
 };
 
 /** Estadísticas configurables — reemplazar null con valores reales */

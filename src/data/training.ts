@@ -10,28 +10,28 @@ export const trainingServices: TrainingService[] = [
     id: 'personalizado',
     title: 'Entrenamiento personalizado',
     description:
-      'Planes adaptados al nivel, objetivos y condición física de cada persona.',
+      'Protocolos adaptados a tu nivel: hipertrofia, fuerza, densidad y volumen con foco en tren inferior y espalda alta.',
     icon: 'personal',
   },
   {
     id: 'online',
     title: 'Entrenamiento online',
     description:
-      'Acompañamiento remoto para entrenar desde casa o gimnasio.',
+      'Acompañamiento remoto con progresión por RPE/RIR para entrenar desde casa o gimnasio.',
     icon: 'online',
   },
   {
     id: 'planes',
     title: 'Planes de entrenamiento',
     description:
-      'Rutinas estructuradas según objetivos: pérdida de grasa, aumento de masa muscular, tonificación, fuerza y acondicionamiento físico.',
+      'Bloques periodizados (adaptación → pico → deload) orientados a glúteo, isquiotibiales, espalda alta y hombro.',
     icon: 'plans',
   },
   {
     id: 'seguimiento',
     title: 'Seguimiento personalizado',
     description:
-      'Control del progreso y ajustes periódicos del entrenamiento.',
+      'Control de volumen, intensidad y recuperación con ajustes periódicos según tu progreso.',
     icon: 'tracking',
   },
 ];
@@ -40,7 +40,7 @@ export const homePillars = [
   {
     id: 'entrenamiento',
     title: 'ENTRENAMIENTO',
-    description: 'Entrena con Luisa y alcanza tus objetivos.',
+    description: 'Protocolos de fuerza e hipertrofia con Luisa.',
     href: '/#entrenamiento',
     accent: 'train',
   },

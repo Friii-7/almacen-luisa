@@ -44,15 +44,15 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'entrenamiento',
-    eyebrow: 'Entrenamiento privado',
+    eyebrow: 'Protocolo avanzado',
     title: 'Sesiones personalizadas con Luisa',
     description:
-      'Plan hecho a tu medida, seguimiento cercano y resultados reales. Presencial u online.',
+      'Tren inferior pesado, espalda alta y hombro. Periodización con RPE/RIR, seguimiento cercano y resultados reales.',
     primaryLabel: 'Reservar sesión',
     primaryHref: '/contacto',
-    secondaryLabel: 'Ver planes',
-    secondaryHref: '/#planes',
+    secondaryLabel: 'Ver enfoque',
+    secondaryHref: '/#enfoque',
     image: '/img/luisa3.png',
-    imageAlt: 'Luisa — entrenadora personal TRAINING',
+    imageAlt: 'Luisa Gonzales — entrenadora personal TRAINING',
   },
 ];

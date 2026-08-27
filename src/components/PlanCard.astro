@@ -47,9 +47,9 @@ const priceLabel = plan.price !== null
   }
 
   .plan-card.highlighted {
-    border-color: rgba(212, 255, 0, 0.4);
+    border-color: rgba(var(--color-accent-rgb), 0.4);
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(212, 255, 0, 0.08), transparent 60%),
+      radial-gradient(ellipse at 50% 0%, rgba(var(--color-accent-rgb), 0.08), transparent 60%),
       var(--color-surface);
     box-shadow: var(--shadow-glow);
   }
@@ -118,7 +118,7 @@ const priceLabel = plan.price !== null
     height: 7px;
     border-radius: 50%;
     background: var(--color-accent);
-    box-shadow: 0 0 8px rgba(212, 255, 0, 0.4);
+    box-shadow: 0 0 8px rgba(var(--color-accent-rgb), 0.4);
   }
 
   .plan-cta {

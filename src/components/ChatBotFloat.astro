@@ -97,9 +97,9 @@ import { whatsappLink } from '../data/social';
     border-radius: 50%;
     cursor: pointer;
     color: #fff;
-    background: linear-gradient(135deg, var(--color-accent) 0%, #b8e600 55%, var(--color-accent-2) 100%);
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-deep) 55%, var(--color-accent-2) 100%);
     background-size: 180% 180%;
-    box-shadow: 0 4px 24px rgba(212, 255, 0, 0.3);
+    box-shadow: 0 4px 24px rgba(var(--color-accent-rgb), 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,7 +109,7 @@ import { whatsappLink } from '../data/social';
 
   .chatbot-fab:hover {
     transform: scale(1.08);
-    box-shadow: 0 8px 32px rgba(212, 255, 0, 0.4);
+    box-shadow: 0 8px 32px rgba(var(--color-accent-rgb), 0.4);
   }
 
   .chatbot-fab[aria-expanded='true'] {
@@ -173,7 +173,7 @@ import { whatsappLink } from '../data/social';
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--color-border);
     border-radius: 20px;
-    box-shadow: var(--shadow), 0 0 60px rgba(212, 255, 0, 0.1);
+    box-shadow: var(--shadow), 0 0 60px rgba(var(--color-accent-rgb), 0.1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -191,14 +191,14 @@ import { whatsappLink } from '../data/social';
     gap: 0.75rem;
     padding: 1rem 1rem 0.9rem;
     border-bottom: 1px solid var(--color-border);
-    background: linear-gradient(180deg, rgba(212, 255, 0, 0.08), transparent);
+    background: linear-gradient(180deg, rgba(var(--color-accent-rgb), 0.08), transparent);
   }
 
   .chatbot-avatar {
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: rgba(212, 255, 0, 0.12);
+    background: rgba(var(--color-accent-rgb), 0.12);
     color: var(--color-accent);
     display: flex;
     align-items: center;
@@ -236,7 +236,7 @@ import { whatsappLink } from '../data/social';
     height: 7px;
     border-radius: 50%;
     background: var(--color-accent-2);
-    box-shadow: 0 0 8px rgba(212, 255, 0, 0.6);
+    box-shadow: 0 0 8px rgba(var(--color-accent-rgb), 0.6);
     animation: statusBlink 2s ease-in-out infinite;
   }
 
@@ -295,8 +295,8 @@ import { whatsappLink } from '../data/social';
   }
 
   .msg.suggestions button {
-    border: 1px solid rgba(212, 255, 0, 0.3);
-    background: rgba(212, 255, 0, 0.08);
+    border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+    background: rgba(var(--color-accent-rgb), 0.08);
     color: var(--color-accent);
     border-radius: 999px;
     padding: 0.4rem 0.85rem;
@@ -308,7 +308,7 @@ import { whatsappLink } from '../data/social';
   }
 
   .msg.suggestions button:hover {
-    background: rgba(212, 255, 0, 0.15);
+    background: rgba(var(--color-accent-rgb), 0.15);
     border-color: var(--color-accent);
   }
 
@@ -392,7 +392,7 @@ import { whatsappLink } from '../data/social';
 
   const replies = {
     productos: 'Tenemos proteína, creatina, pre-entreno y más. Puedes ver el catálogo en Productos o pedirme una recomendación por WhatsApp.',
-    entrenamiento: 'Ofrecemos planes de entrenamiento privado adaptados a tu meta. Escríbenos y agendamos una asesoría.',
+    entrenamiento: 'Protocolos avanzados con Luisa: tren inferior, espalda alta y hombro. Periodización con RPE/RIR (adaptación → pico → deload). Escríbenos y agendamos tu plan.',
     asesoria: 'Con gusto. Usa el botón de WhatsApp abajo y un asesor te responde en minutos.',
   };
 
@@ -430,7 +430,7 @@ import { whatsappLink } from '../data/social';
     user.className = 'msg user';
     user.style.alignSelf = 'flex-end';
     user.style.marginLeft = 'auto';
-    user.innerHTML = `<p style="background:rgba(212,255,0,0.15);border:1px solid rgba(212,255,0,0.3);border-radius:14px 14px 4px 14px;padding:0.7rem 0.9rem;font-size:0.88rem;color:#000;">${btn.textContent}</p>`;
+    user.innerHTML = `<p style="background:rgba(var(--color-accent-rgb),0.15);border:1px solid rgba(var(--color-accent-rgb),0.3);border-radius:14px 14px 4px 14px;padding:0.7rem 0.9rem;font-size:0.88rem;color:#000;">${btn.textContent}</p>`;
 
     const bot = document.createElement('div');
     bot.className = 'msg bot';

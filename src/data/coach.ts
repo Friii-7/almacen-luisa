@@ -5,7 +5,7 @@ export const coach = {
   title: 'CONOCE A TU COACH',
   photo: '/img/luisa.png',
   photoCoach: '/img/luisa2.png',
-  photoAlt: 'Luisa — entrenadora personal de TRAINING',
+  photoAlt: 'Luisa Gonzales — entrenadora personal de TRAINING',
   roles: [
     'Emprendedor(a)',
     '𝑳𝒊𝒄𝒆𝒏𝒄𝒊𝒂𝒕𝒖𝒓𝒂 𝒆𝒏 𝒅𝒆𝒑𝒐𝒓𝒕𝒆𝒔',
@@ -19,14 +19,14 @@ export const coach = {
     'Deportista',
   ],
   specialties: [
-    'Entrenamiento de fuerza',
-    'Tonificación corporal',
-    'Pérdida de grasa',
-    'Acondicionamiento físico',
-    'Entrenamiento funcional',
+    'Tren inferior / Glúteo',
+    'Isquiotibiales',
+    'Espalda alta + Hombro',
+    'Hipertrofia y fuerza',
+    'Periodización RPE / RIR',
   ],
   methodology:
-    'Metodología basada en evaluación inicial, progresión gradual y seguimiento continuo. Cada plan se adapta a tu ritmo, disponibilidad y objetivos reales.',
+    'Periodización por densidad, volumen e intensidad: adaptación → pre-pico → MRV pico → deload. Progresión controlada con RPE/RIR y métodos avanzados (clusters, drop sets, Myo-Reps, FST-7) según tu nivel y objetivos.',
   resultsNote:
     'Resultados obtenidos con clientes — fotografías y testimonios pendientes de autorización.',
 };

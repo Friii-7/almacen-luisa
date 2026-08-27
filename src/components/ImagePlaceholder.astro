@@ -51,10 +51,10 @@ const { label, aspect = 'portrait', icon = '📷', src, alt } = Astro.props;
 
   .image-placeholder {
     background:
-      linear-gradient(145deg, rgba(212, 255, 0, 0.06) 0%, transparent 45%),
+      linear-gradient(145deg, rgba(var(--color-accent-rgb), 0.06) 0%, transparent 45%),
       linear-gradient(225deg, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
       var(--color-surface-2);
-    border: 1px dashed rgba(212, 255, 0, 0.25);
+    border: 1px dashed rgba(var(--color-accent-rgb), 0.25);
   }
 
   .aspect-square { aspect-ratio: 1; }
