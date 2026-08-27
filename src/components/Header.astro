@@ -15,7 +15,7 @@ const isHome = currentPath === '/';
 <header class="header" id="header">
   <div class="container header-inner">
     <a href="/" class="logo">
-      <span class="logo-text">TRAINING</span>
+      <img src="/img/logoo.png" alt="TRAINING" class="logo-img" width="120" height="72" />
     </a>
 
     <nav class="nav" aria-label="Navegación principal">
@@ -107,14 +107,11 @@ const isHome = currentPath === '/';
     transform: scale(1.02);
   }
 
-  .logo-text {
-    font-size: 1.35rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    background: linear-gradient(135deg, var(--color-text), var(--color-accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .logo-img {
+    display: block;
+    height: 58px;
+    width: auto;
+    object-fit: contain;
   }
 
   .nav {
@@ -297,6 +294,10 @@ const isHome = currentPath === '/';
 
     .menu-toggle {
       display: flex;
+    }
+
+    .logo-img {
+      height: 48px;
     }
   }
 </style>
