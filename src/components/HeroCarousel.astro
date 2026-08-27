@@ -51,7 +51,7 @@ const slides = heroSlides.map((slide) => ({
             </div>
 
             <div class="hero-visual">
-              <div class="hero-image-wrap">
+              <div class="hero-image-wrap" data-slide={slide.id}>
                 {slide.imageSecondary ? (
                   <div class="hero-duo-images">
                     <div class="hero-duo-main">
@@ -274,6 +274,23 @@ const slides = heroSlides.map((slide) => ({
     overflow: visible;
   }
 
+  .hero-image-wrap :global(.photo-frame) {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-image-wrap :global(.photo-frame img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .hero-image-wrap[data-slide='entrenamiento'] :global(.photo-frame img) {
+    object-position: center 10%;
+  }
+
   .hero-duo-images {
     display: grid;
     grid-template-columns: 1fr 0.55fr;
@@ -440,20 +457,21 @@ const slides = heroSlides.map((slide) => ({
     }
 
     .hero-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
       width: 100%;
     }
 
     .hero-actions :global(.btn) {
-      width: 100%;
+      width: 50%;
       min-width: 0;
       max-width: none;
-      padding: 0.55rem 0.4rem;
-      font-size: 0.72rem;
-      line-height: 1.25;
-      border-radius: 8px;
+      padding: 0.4rem 0.35rem;
+      font-size: 0.62rem;
+      line-height: 1.2;
+      border-radius: 6px;
     }
 
     .hero-image-wrap {
@@ -468,28 +486,30 @@ const slides = heroSlides.map((slide) => ({
     }
 
     .hero-controls {
-      margin-top: 1.25rem;
+      margin-top: 1rem;
       width: 100%;
+      justify-content: center;
     }
 
     .hero-dots {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      align-items: center;
+      gap: 0.3rem;
       width: 100%;
     }
 
     .hero-dot {
       min-width: 0;
-      width: 100%;
+      width: 50%;
       flex: unset;
-      padding: 0.5rem 0.75rem 0.65rem;
+      padding: 0.35rem 0.6rem 0.45rem;
       text-align: center;
     }
 
     .hero-dot-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.04em;
+      font-size: 0.58rem;
+      letter-spacing: 0.03em;
     }
 
     .hero-nav {

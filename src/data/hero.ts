@@ -41,8 +41,6 @@ export const heroSlides: HeroSlide[] = [
     secondaryHref: '/productos?categoria=creatina',
     image: '/img/products/proteina.png',
     imageAlt: 'Proteína whey premium',
-    imageSecondary: '/img/products/creatina.png',
-    imageSecondaryAlt: 'Creatina monohidrato',
   },
   {
     id: 'entrenamiento',

@@ -8,11 +8,7 @@ export const coach = {
   photoAlt: 'Luisa — entrenadora personal de TRAINING',
   roles: [
     'Emprendedor(a)',
-    '꧁𝓟𝓔𝓡𝓢𝓞𝓝𝓐𝓛 𝓣𝓡𝓐𝓘𝓝𝓘𝓝𝓖꧂',
-    '𝑫𝑬𝑷𝑶𝑹𝑻𝑰𝑺𝑻𝑨',
-    '🅜🅔🅓🅔🅛🅛🅘🅝 – 🅒🅞🅛🅞🅜🅑🅘🅐',
     '𝑳𝒊𝒄𝒆𝒏𝒄𝒊𝒂𝒕𝒖𝒓𝒂 𝒆𝒏 𝒅𝒆𝒑𝒐𝒓𝒕𝒆𝒔',
-    '𝒑𝒖𝒃𝒍𝒊𝒄𝒊𝒅𝒂𝒅 📩',
   ],
   quote:
     'Mi objetivo es ayudarte a construir una versión más fuerte, saludable y segura de ti. El entrenamiento no se trata únicamente de cambiar tu cuerpo, sino de crear hábitos, disciplina y confianza que puedas mantener en el tiempo.',
