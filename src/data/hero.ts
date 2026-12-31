@@ -17,42 +17,42 @@ export interface HeroSlide {
 
 export const heroSlides: HeroSlide[] = [
   {
-    id: 'ropa',
-    eyebrow: 'Ropa deportiva',
-    title: 'Entrena con actitud',
-    description:
-      'Prendas cómodas, funcionales y con estilo para rendir al máximo en cada sesión.',
-    primaryLabel: 'Ver ropa deportiva',
-    primaryHref: '/productos',
-    secondaryLabel: 'Explorar tienda',
-    secondaryHref: '/#tienda',
-    image: '/img/products/ropa-deportiva.png',
-    imageAlt: 'Colección de ropa deportiva TRAINING',
-  },
-  {
-    id: 'suplementos',
-    eyebrow: 'Suplementación',
-    title: 'Proteína y creatina premium',
-    description:
-      'Fórmulas seleccionadas para apoyar tu masa muscular, fuerza y recuperación post-entreno.',
-    primaryLabel: 'Ver proteínas',
-    primaryHref: '/productos?categoria=proteina',
-    secondaryLabel: 'Ver creatinas',
-    secondaryHref: '/productos?categoria=creatina',
-    image: '/img/products/proteina.png',
-    imageAlt: 'Proteína whey premium',
-  },
-  {
     id: 'entrenamiento',
-    eyebrow: 'Protocolo avanzado',
-    title: 'Sesiones personalizadas con Luisa',
+    eyebrow: 'Entrenamiento',
+    title: 'Entrena con Luisa',
     description:
-      'Tren inferior pesado, espalda alta y hombro. Periodización con RPE/RIR, seguimiento cercano y resultados reales.',
+      'Protocolos personalizados de hipertrofia y fuerza. Tren inferior pesado, espalda alta y hombro, con seguimiento cercano.',
     primaryLabel: 'Reservar sesión',
     primaryHref: '/contacto',
-    secondaryLabel: 'Ver enfoque',
-    secondaryHref: '/#enfoque',
+    secondaryLabel: 'Ver planes',
+    secondaryHref: '/#planes',
     image: '/img/luisa3.png',
     imageAlt: 'Luisa Gonzales — entrenadora personal TRAINING',
+  },
+  {
+    id: 'protocolo',
+    eyebrow: 'Protocolo',
+    title: 'Tren inferior pesado. Espalda alta + hombro.',
+    description:
+      'Periodización por densidad, volumen e intensidad. Progresión controlada por RPE/RIR según tu nivel.',
+    primaryLabel: 'Ver enfoque',
+    primaryHref: '/#enfoque',
+    secondaryLabel: 'Ver planes',
+    secondaryHref: '/#planes',
+    image: '/img/luisa.png',
+    imageAlt: 'Luisa Gonzales entrenando',
+  },
+  {
+    id: 'planes',
+    eyebrow: 'Planes',
+    title: 'Elige tu nivel de acompañamiento',
+    description:
+      'START, PRO o PREMIUM. Entrenamiento presencial u online, con ajustes según tu progreso.',
+    primaryLabel: 'Ver planes',
+    primaryHref: '/#planes',
+    secondaryLabel: 'Contacto',
+    secondaryHref: '/contacto',
+    image: '/img/luisa2.png',
+    imageAlt: 'Luisa Gonzales — coach TRAINING',
   },
 ];

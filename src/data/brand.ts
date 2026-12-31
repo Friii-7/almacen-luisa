@@ -4,11 +4,12 @@
  */
 
 export const brandPalette = {
-  accent: '#CCFF00',
-  black: '#000000',
-  white: '#FFFFFF',
-  muted: '#8A8A8A',
-  dim: '#4A4A4A',
+  accent: '#FF3E8E',
+  accentSoft: '#FF6FAE',
+  black: '#0A090C',
+  white: '#F6F1F4',
+  muted: '#B3A9B1',
+  dim: '#8A8089',
   meta: '#E67E22',
   shared: '#9B59B6',
   warn: '#F1C40F',

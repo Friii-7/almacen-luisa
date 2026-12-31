@@ -30,7 +30,6 @@ const slides = heroSlides.map((slide) => ({
         >
           <div class="hero-content">
             <div class="hero-text">
-              <span class="hero-brand">{slide.eyebrow}</span>
               <h1>{slide.title}</h1>
               <p>{slide.description}</p>
               <div class="hero-actions">
@@ -104,22 +103,6 @@ const slides = heroSlides.map((slide) => ({
           <path d="M15 18l-6-6 6-6" />
         </svg>
       </button>
-
-      <div class="hero-dots" role="tablist" aria-label="Slides del carrusel">
-        {slides.map((slide, index) => (
-          <button
-            type="button"
-            class:list={['hero-dot', { 'is-active': index === 0 }]}
-            role="tab"
-            aria-selected={index === 0 ? 'true' : 'false'}
-            aria-label={`${slide.eyebrow}: ${slide.title}`}
-            data-hero-dot={index}
-          >
-            <span class="hero-dot-label">{slide.eyebrow}</span>
-            <span class="hero-dot-progress"></span>
-          </button>
-        ))}
-      </div>
 
       <button
         type="button"
@@ -232,16 +215,6 @@ const slides = heroSlides.map((slide) => ({
     width: 84%;
   }
 
-  .hero-brand {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-    color: var(--color-accent);
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-  }
-
   .hero-text h1 {
     font-size: clamp(2.2rem, 5vw, 3.5rem);
     font-weight: 900;
@@ -346,69 +319,8 @@ const slides = heroSlides.map((slide) => ({
 
   .hero-nav:hover {
     border-color: rgba(var(--color-accent-rgb), 0.45);
-    color: var(--color-accent);
+    color: var(--pink2);
     background: rgba(var(--color-accent-rgb), 0.08);
-  }
-
-  .hero-dots {
-    display: flex;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .hero-dot {
-    position: relative;
-    min-width: 140px;
-    padding: 0.65rem 1rem 0.85rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--color-text-muted);
-    cursor: pointer;
-    overflow: hidden;
-    transition: all var(--transition);
-    text-align: left;
-  }
-
-  .hero-dot-label {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.3;
-  }
-
-  .hero-dot-progress {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 2px;
-    width: 0%;
-    background: var(--color-accent);
-    box-shadow: 0 0 12px rgba(var(--color-accent-rgb), 0.6);
-    transition: width linear;
-  }
-
-  .hero-dot.is-active {
-    border-color: rgba(var(--color-accent-rgb), 0.35);
-    color: var(--color-text);
-    background: rgba(var(--color-accent-rgb), 0.06);
-  }
-
-  .hero-dot.is-active .hero-dot-progress {
-    animation: heroProgress var(--hero-interval, 6000ms) linear forwards;
-  }
-
-  .hero-dot:not(.is-active):hover {
-    border-color: rgba(255, 255, 255, 0.18);
-    color: var(--color-text);
-  }
-
-  @keyframes heroProgress {
-    from { width: 0%; }
-    to { width: 100%; }
   }
 
   @keyframes floatOrb {
@@ -496,31 +408,6 @@ const slides = heroSlides.map((slide) => ({
       justify-content: center;
     }
 
-    .hero-dots {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.3rem;
-      width: 100%;
-    }
-
-    .hero-dot {
-      min-width: 0;
-      width: 50%;
-      flex: unset;
-      padding: 0.35rem 0.6rem 0.45rem;
-      text-align: center;
-    }
-
-    .hero-dot-label {
-      font-size: 0.58rem;
-      letter-spacing: 0.03em;
-    }
-
-    .hero-nav {
-      display: none;
-    }
-
     .hero-duo-images {
       grid-template-columns: 1fr;
     }
@@ -538,11 +425,6 @@ const slides = heroSlides.map((slide) => ({
       transform: none;
     }
 
-    .hero-dot-progress {
-      animation: none !important;
-      width: 100% !important;
-    }
-
     .orb {
       animation: none;
     }
@@ -554,7 +436,6 @@ const slides = heroSlides.map((slide) => ({
 
   function initHeroCarousel(root: HTMLElement) {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.hero-slide'));
-    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
     const prevBtn = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
     const nextBtn = root.querySelector<HTMLButtonElement>('[data-hero-next]');
 
@@ -564,8 +445,6 @@ const slides = heroSlides.map((slide) => ({
     let timer: ReturnType<typeof setInterval> | null = null;
     let touchStartX = 0;
 
-    root.style.setProperty('--hero-interval', `${INTERVAL}ms`);
-
     function goTo(index: number) {
       current = (index + slides.length) % slides.length;
 
@@ -573,21 +452,6 @@ const slides = heroSlides.map((slide) => ({
         const active = i === current;
         slide.classList.toggle('is-active', active);
         slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-      });
-
-      dots.forEach((dot, i) => {
-        const active = i === current;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-selected', active ? 'true' : 'false');
-
-        const progress = dot.querySelector<HTMLElement>('.hero-dot-progress');
-        if (progress) {
-          progress.style.animation = 'none';
-          void progress.offsetWidth;
-          if (active) {
-            progress.style.animation = '';
-          }
-        }
       });
     }
 
@@ -619,16 +483,6 @@ const slides = heroSlides.map((slide) => ({
     nextBtn?.addEventListener('click', () => {
       next();
       startAutoplay();
-    });
-
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        const index = Number(dot.dataset.heroDot);
-        if (!Number.isNaN(index)) {
-          goTo(index);
-          startAutoplay();
-        }
-      });
     });
 
     root.addEventListener('mouseenter', stopAutoplay);

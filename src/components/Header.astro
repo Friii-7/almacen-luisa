@@ -2,7 +2,6 @@
 const navLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/#entrenamiento', label: 'Entrenamiento' },
-  { href: '/productos', label: 'Tienda' },
   { href: '/#luisa', label: 'Luisa' },
   { href: '/#planes', label: 'Planes' },
   { href: '/contacto', label: 'Contacto' },
@@ -43,15 +42,6 @@ const isHome = currentPath === '/';
           <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/>
         </svg>
       </a>
-      <button type="button" class="icon-btn cart-btn" id="cart-toggle" aria-label="Carrito de compras">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-          <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round"/>
-          <circle cx="9" cy="20" r="1" fill="currentColor"/>
-          <circle cx="18" cy="20" r="1" fill="currentColor"/>
-          <path d="M6 6L5 3H2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="cart-count" data-cart-count>0</span>
-      </button>
       <a href="/#entrenamiento" class="btn btn-primary header-cta">Entrena ahora</a>
     </div>
 
@@ -75,7 +65,7 @@ const isHome = currentPath === '/';
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(0, 0, 0, 0.88);
+    background: rgba(10, 9, 12, 0.88);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid transparent;
@@ -84,7 +74,7 @@ const isHome = currentPath === '/';
   }
 
   .header.scrolled {
-    background: rgba(10, 10, 10, 0.97);
+    background: rgba(16, 14, 19, 0.97);
     border-bottom-color: var(--color-border);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
   }
@@ -151,7 +141,7 @@ const isHome = currentPath === '/';
   }
 
   .nav-link.active {
-    color: var(--color-accent);
+    color: var(--pink2);
   }
 
   .nav-link.active::after,
@@ -183,32 +173,7 @@ const isHome = currentPath === '/';
 
   .icon-btn:hover {
     border-color: var(--color-accent);
-    color: var(--color-accent);
-  }
-
-  .cart-count {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    border-radius: 999px;
-    background: var(--color-accent);
-    color: #000;
-    font-size: 0.65rem;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transform: scale(0.5);
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .cart-count.has-items {
-    opacity: 1;
-    transform: scale(1);
+    color: var(--pink2);
   }
 
   .header-cta {
@@ -276,7 +241,7 @@ const isHome = currentPath === '/';
   }
 
   .mobile-nav-link:hover {
-    color: var(--color-accent);
+    color: var(--pink2);
   }
 
   @media (max-width: 1024px) {
@@ -322,18 +287,4 @@ const isHome = currentPath === '/';
   window.addEventListener('scroll', () => {
     header?.classList.toggle('scrolled', window.scrollY > 20);
   }, { passive: true });
-
-  const CART_KEY = 'training-cart';
-  function updateBadge() {
-    try {
-      const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-      const count = cart.reduce((s: number, i: { qty: number }) => s + i.qty, 0);
-      document.querySelectorAll('[data-cart-count]').forEach((el) => {
-        el.textContent = String(count);
-        el.classList.toggle('has-items', count > 0);
-      });
-    } catch { /* ignore */ }
-  }
-  window.addEventListener('cart-updated', updateBadge);
-  updateBadge();
 </script>

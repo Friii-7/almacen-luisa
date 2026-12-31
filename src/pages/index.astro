@@ -1,39 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProductCard from '../components/ProductCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import PlanCard from '../components/PlanCard.astro';
-import TestimonialCard from '../components/TestimonialCard.astro';
+import BeforeAfterCard from '../components/BeforeAfterCard.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import CoachRoles from '../components/CoachRoles.astro';
 import KeywordCloud from '../components/KeywordCloud.astro';
-import { featuredProducts, categories } from '../data/products';
-import { trainingServices, homePillars } from '../data/training';
+import { trainingServices } from '../data/training';
 import { trainingPlans } from '../data/plans';
-import { coach, testimonialSlots } from '../data/coach';
+import { coach, beforeAfterResults } from '../data/coach';
 import { coachStats, formatStat } from '../data/site';
 import { whatsappLink } from '../data/social';
 ---
 
 <Layout title="Inicio">
   <HeroCarousel />
-
-  <!-- Accesos principales -->
-  <section class="section pillars-section">
-    <div class="container">
-      <div class="pillars-grid">
-        {homePillars.map((pillar, i) => (
-          <a href={pillar.href} class={`pillar-card pillar-${pillar.accent}`} data-animate data-animate-delay={String(i + 1)}>
-            <span class="pillar-number">0{i + 1}</span>
-            <h2>{pillar.title}</h2>
-            <p>{pillar.description}</p>
-            <span class="pillar-link">Explorar →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <KeywordCloud />
 
@@ -66,47 +48,12 @@ import { whatsappLink } from '../data/social';
         </div>
       </div>
 
+      <div class="services-head" data-animate>
+        <span class="section-eyebrow">Servicios</span>
+      </div>
       <div class="services-grid">
         {trainingServices.map((service, i) => (
-          <ServiceCard service={service} delay={(i % 4) + 1} />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Training Store -->
-  <section class="section store-section" id="tienda">
-    <div class="container">
-      <div data-animate>
-        <span class="section-eyebrow">Tienda</span>
-        <h2 class="section-title">Training Store</h2>
-        <p class="section-subtitle">Potencia tus resultados.</p>
-      </div>
-
-      <div class="categories-grid">
-        {categories.map((cat, i) => (
-          <a
-            href={`/productos?categoria=${cat.id}`}
-            class="category-card"
-            data-animate
-            data-animate-delay={String((i % 6) + 1)}
-          >
-            <span class="cat-icon">{cat.icon}</span>
-            <span class="cat-label">{cat.label}</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="featured-header" data-animate>
-        <h3 class="featured-title">Productos destacados</h3>
-        <a href="/productos" class="btn btn-outline">Ver toda la tienda</a>
-      </div>
-
-      <div class="products-grid">
-        {featuredProducts.map((product, i) => (
-          <div data-animate data-animate-delay={String((i % 4) + 1)}>
-            <ProductCard product={product} />
-          </div>
+          <ServiceCard service={service} delay={i + 1} />
         ))}
       </div>
     </div>
@@ -194,12 +141,12 @@ import { whatsappLink } from '../data/social';
         <span class="section-eyebrow">Transformaciones</span>
         <h2 class="section-title">Resultados reales</h2>
         <p class="section-subtitle">
-          Espacio preparado para fotografías de antes/después y testimonios reales de clientes.
+          Transformaciones reales de clientes, con fotografías de antes y después.
         </p>
       </div>
-      <div class="testimonials-grid">
-        {testimonialSlots.map((t, i) => (
-          <TestimonialCard testimonial={t} delay={(i % 3) + 1} />
+      <div class="results-grid">
+        {beforeAfterResults.map((result, i) => (
+          <BeforeAfterCard result={result} delay={(i % 4) + 1} />
         ))}
       </div>
       <p class="results-note" data-animate>{coach.resultsNote}</p>
@@ -240,12 +187,12 @@ import { whatsappLink } from '../data/social';
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--pink2);
     margin-bottom: 0.75rem;
   }
 
   .section-eyebrow.light {
-    color: rgba(var(--color-accent-rgb), 0.85);
+    color: var(--pink2);
   }
 
   .section-lead {
@@ -285,80 +232,6 @@ import { whatsappLink } from '../data/social';
     margin-bottom: 3.5rem;
   }
 
-  /* Pillars */
-  .pillars-section {
-    padding: 3rem 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-  }
-
-  .pillar-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    padding: 2rem 1.75rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
-    transition: all var(--transition-bounce);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .pillar-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s ease;
-  }
-
-  .pillar-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(var(--color-accent-rgb), 0.3);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .pillar-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .pillar-number {
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--color-accent);
-    letter-spacing: 0.1em;
-  }
-
-  .pillar-card h2 {
-    font-size: 1.1rem;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-  }
-
-  .pillar-card p {
-    color: var(--color-text-muted);
-    font-size: 0.92rem;
-    line-height: 1.6;
-    flex: 1;
-  }
-
-  .pillar-link {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--color-accent);
-  }
-
   /* Training */
   .training-section {
     background:
@@ -366,67 +239,15 @@ import { whatsappLink } from '../data/social';
       var(--color-bg);
   }
 
+  .services-head {
+    margin-bottom: 1.25rem;
+  }
+
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
-  }
-
-  /* Store */
-  .store-section {
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .categories-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 0.85rem;
-    margin-bottom: 3rem;
-  }
-
-  .category-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 1.25rem 0.75rem;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    transition: all var(--transition-bounce);
-    text-align: center;
-  }
-
-  .category-card:hover {
-    border-color: var(--color-accent);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .cat-icon { font-size: 1.75rem; }
-  .cat-label { font-weight: 600; font-size: 0.78rem; line-height: 1.3; }
-
-  .featured-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 2rem;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .featured-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
+    max-width: 880px;
   }
 
   /* Coach */
@@ -469,7 +290,7 @@ import { whatsappLink } from '../data/social';
   .stat-value {
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--color-accent);
+    color: var(--pink2);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -506,7 +327,7 @@ import { whatsappLink } from '../data/social';
 
   .detail-block li::before {
     content: '→ ';
-    color: var(--color-accent);
+    color: var(--pink2);
     font-weight: 700;
   }
 
@@ -546,11 +367,12 @@ import { whatsappLink } from '../data/social';
     border-top: 1px solid var(--color-border);
   }
 
-  .testimonials-grid {
+  .results-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    margin-bottom: 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 auto 2rem;
+    max-width: 980px;
   }
 
   .results-note {
@@ -625,20 +447,23 @@ import { whatsappLink } from '../data/social';
       grid-template-columns: 1fr;
     }
 
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .products-grid { grid-template-columns: repeat(2, 1fr); }
-    .categories-grid { grid-template-columns: repeat(3, 1fr); }
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
     .plans-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
-    .testimonials-grid { grid-template-columns: 1fr; }
-    .pillars-grid { grid-template-columns: 1fr; }
+    .results-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 560px;
+    }
   }
 
   @media (max-width: 600px) {
     .section { padding: 3.5rem 0; }
-    .services-grid,
-    .products-grid,
-    .categories-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
     .stats-grid { grid-template-columns: 1fr; }
+    .results-grid {
+      grid-template-columns: 1fr;
+      max-width: 300px;
+      gap: 0.85rem;
+    }
     .section-actions,
     .final-cta-actions {
       flex-direction: column;

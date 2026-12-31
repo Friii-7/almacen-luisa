@@ -28,14 +28,37 @@ export const coach = {
   methodology:
     'Periodización por densidad, volumen e intensidad: adaptación → pre-pico → MRV pico → deload. Progresión controlada con RPE/RIR y métodos avanzados (clusters, drop sets, Myo-Reps, FST-7) según tu nivel y objetivos.',
   resultsNote:
-    'Resultados obtenidos con clientes — fotografías y testimonios pendientes de autorización.',
+    'Resultados obtenidos con clientes de TRAINING. Las fotografías se publican con autorización.',
 };
 
-/** Placeholders para sección de resultados — no usar contenido falso */
-export const resultsPlaceholders = {
-  beforeAfterSlots: 3,
-  testimonialSlots: 3,
-};
+export interface BeforeAfterResult {
+  id: string;
+  src: string;
+  alt: string;
+}
+
+export const beforeAfterResults: BeforeAfterResult[] = [
+  {
+    id: 'r1',
+    src: '/img/antes-despues-1.jpg',
+    alt: 'Transformación antes y después — resultado 1',
+  },
+  {
+    id: 'r2',
+    src: '/img/antes-despues-2.jpg',
+    alt: 'Transformación antes y después — resultado 2',
+  },
+  {
+    id: 'r3',
+    src: '/img/antes-despues-3.jpg',
+    alt: 'Transformación antes y después — resultado 3',
+  },
+  {
+    id: 'r4',
+    src: '/img/antes-despues-4.jpg',
+    alt: 'Transformación antes y después — resultado 4',
+  },
+];
 
 export interface TestimonialSlot {
   id: string;

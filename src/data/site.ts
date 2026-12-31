@@ -4,7 +4,7 @@ export const siteConfig = {
   brand: 'TRAINING',
   tagline: 'Fuerza. Hipertrofia. Evolución.',
   description:
-    'Protocolos de entrenamiento avanzado con Luisa Gonzales: tren inferior, espalda alta y hombro. Periodización, seguimiento y productos para potenciar tus resultados.',
+    'Protocolos de entrenamiento avanzado con Luisa Gonzales: tren inferior, espalda alta y hombro. Periodización y seguimiento para potenciar tus resultados.',
 };
 
 /** Estadísticas configurables — reemplazar null con valores reales */

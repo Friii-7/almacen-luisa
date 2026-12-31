@@ -9,10 +9,8 @@ interface Props {
 const { service, delay = 0 } = Astro.props;
 
 const icons: Record<TrainingService['icon'], string> = {
-  personal: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="14" r="6" stroke="currentColor" stroke-width="2"/><path d="M12 38c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M30 22l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  online: `<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="22" rx="3" stroke="currentColor" stroke-width="2"/><path d="M24 34v4M16 38h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23" r="4" stroke="currentColor" stroke-width="2"/></svg>`,
-  plans: `<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="8" width="28" height="32" rx="3" stroke="currentColor" stroke-width="2"/><path d="M16 18h16M16 24h12M16 30h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
-  tracking: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 36l8-10 8 6 10-14 6 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>`,
+  training: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 20h4v8H8zM36 20h4v8h-4zM14 18h4v12h-4zM30 18h4v12h-4zM18 22h12v4H18z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  nutrition: `<svg viewBox="0 0 48 48" fill="none"><path d="M24 10c-2 6-8 8-8 16a8 8 0 0016 0c0-8-6-10-8-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 18v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 40h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
 ---
 
@@ -68,7 +66,7 @@ const icons: Record<TrainingService['icon'], string> = {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-accent);
+    color: var(--pink2);
     background: rgba(var(--color-accent-rgb), 0.1);
   }
 

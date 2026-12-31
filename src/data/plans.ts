@@ -42,7 +42,7 @@ export const trainingPlans: TrainingPlan[] = [
       'Seguimiento diario',
       'Videollamadas periódicas',
       'Prioridad en consultas',
-      'Recomendación de suplementos',
+      'Orientación de hábitos',
     ],
     price: null,
   },

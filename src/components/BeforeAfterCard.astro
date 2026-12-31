@@ -1,0 +1,64 @@
+---
+import type { BeforeAfterResult } from '../data/coach';
+
+interface Props {
+  result: BeforeAfterResult;
+  delay?: number;
+}
+
+const { result, delay = 0 } = Astro.props;
+---
+
+<figure class="result-card" data-animate data-animate-delay={String(delay)}>
+  <img src={result.src} alt={result.alt} loading="lazy" width="800" height="800" />
+  <figcaption>
+    <span>Antes</span>
+    <span>Después</span>
+  </figcaption>
+</figure>
+
+<style>
+  .result-card {
+    margin: 0;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+  .result-card:hover {
+    border-color: rgba(var(--color-accent-rgb), 0.35);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .result-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  figcaption {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--color-border);
+  }
+
+  figcaption span {
+    padding: 0.5rem 0.35rem;
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink2);
+  }
+
+  figcaption span + span {
+    border-left: 1px solid var(--color-border);
+  }
+</style>
