@@ -1,0 +1,473 @@
+---
+const welcomePhoto = '/img/FFFF.jpeg';
+const welcomePhotoAlt = 'Luisa Gonzales — TRAINING';
+---
+
+<div
+  class="welcome-overlay"
+  id="welcome-overlay"
+  hidden
+  aria-hidden="true"
+>
+  <div
+    class="welcome-modal"
+    id="welcome-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-title"
+    aria-describedby="welcome-copy"
+    tabindex="-1"
+  >
+    <button type="button" class="welcome-close" id="welcome-close" aria-label="Cerrar bienvenida">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div class="welcome-photo">
+      <img
+        src={welcomePhoto}
+        alt={welcomePhotoAlt}
+        width="640"
+        height="860"
+      />
+      <div class="welcome-photo-shade"></div>
+      <div class="welcome-photo-meta">
+        <span class="welcome-live">TRAINING</span>
+        <p>Luisa Gonzales</p>
+        <small>Coach · Hipertrofia y fuerza</small>
+      </div>
+    </div>
+
+    <div class="welcome-body">
+      <span class="welcome-eyebrow">Bienvenida</span>
+      <h2 id="welcome-title">Tu mejor versión empieza aquí</h2>
+      <p id="welcome-copy">
+        Entra al universo TRAINING con Luisa: protocolos de hipertrofia y fuerza,
+        tren inferior pesado, espalda alta y hombro, con seguimiento cercano.
+      </p>
+
+      <ul class="welcome-pills">
+        <li>Hipertrofia</li>
+        <li>Fuerza</li>
+        <li>Periodización</li>
+      </ul>
+
+      <div class="welcome-actions">
+        <a href="/#entrenamiento" class="btn btn-primary welcome-cta" id="welcome-cta">
+          Ir al entrenamiento
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <button type="button" class="btn btn-ghost welcome-skip" id="welcome-skip">
+          Seguir explorando
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'training-welcome-seen';
+  const overlay = document.getElementById('welcome-overlay');
+  const modal = document.getElementById('welcome-modal');
+  const closeBtn = document.getElementById('welcome-close');
+  const skipBtn = document.getElementById('welcome-skip');
+  const cta = document.getElementById('welcome-cta');
+
+  if (overlay && modal && closeBtn && skipBtn && cta) {
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    const markSeen = () => {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      } catch {
+        /* private mode */
+      }
+    };
+
+    const hasSeen = () => {
+      try {
+        return sessionStorage.getItem(STORAGE_KEY) === '1';
+      } catch {
+        return false;
+      }
+    };
+
+    const openModal = () => {
+      overlay.hidden = false;
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('welcome-open');
+      requestAnimationFrame(() => {
+        overlay.classList.add('is-visible');
+        modal.focus();
+      });
+    };
+
+    const closeModal = () => {
+      overlay.classList.remove('is-visible');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('welcome-open');
+      markSeen();
+      window.setTimeout(() => {
+        overlay.hidden = true;
+        previouslyFocused?.focus();
+      }, 280);
+    };
+
+    const goToTraining = (event: Event) => {
+      event.preventDefault();
+      closeModal();
+      const target = document.getElementById('entrenamiento');
+      window.setTimeout(() => {
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '/#entrenamiento');
+      }, 300);
+    };
+
+    if (!hasSeen()) {
+      window.setTimeout(openModal, 450);
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    skipBtn.addEventListener('click', closeModal);
+    cta.addEventListener('click', goToTraining);
+
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (overlay.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+  }
+</script>
+
+<style>
+  :global(body.welcome-open) {
+    overflow: hidden;
+  }
+
+  .welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255, 62, 142, 0.22), transparent 42%),
+      radial-gradient(ellipse at 80% 90%, rgba(255, 62, 142, 0.12), transparent 46%),
+      rgba(6, 5, 8, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+
+  .welcome-overlay[hidden] {
+    display: none !important;
+  }
+
+  .welcome-overlay.is-visible {
+    opacity: 1;
+  }
+
+  .welcome-modal {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(240px, 0.92fr) 1.08fr;
+    width: min(920px, 100%);
+    height: min(620px, calc(100dvh - 2.5rem));
+    max-height: min(620px, calc(100dvh - 2.5rem));
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background:
+      linear-gradient(180deg, rgba(255, 62, 142, 0.08), transparent 28%),
+      var(--card);
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 62, 142, 0.12),
+      0 0 60px rgba(255, 62, 142, 0.16);
+    transform: translateY(18px) scale(0.96);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    outline: none;
+  }
+
+  .welcome-overlay.is-visible .welcome-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .welcome-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 3;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: rgba(10, 9, 12, 0.55);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .welcome-close svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .welcome-close:hover {
+    transform: rotate(90deg);
+    border-color: var(--pink2);
+    color: var(--pink2);
+  }
+
+  .welcome-photo {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background: #120f14;
+  }
+
+  .welcome-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 32% 14%;
+    transform: scale(1.05);
+    animation: welcomeKen 12s ease-in-out infinite alternate;
+  }
+
+  .welcome-photo-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, transparent 42%, rgba(10, 9, 12, 0.88) 100%),
+      linear-gradient(90deg, transparent 70%, rgba(22, 19, 26, 0.35) 100%);
+    pointer-events: none;
+  }
+
+  .welcome-photo-meta {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1;
+  }
+
+  .welcome-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--pink), var(--pinkdeep));
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.55rem;
+  }
+
+  .welcome-live::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    animation: welcomePulse 1.8s ease-out infinite;
+  }
+
+  .welcome-photo-meta p {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .welcome-photo-meta small {
+    color: rgba(246, 241, 244, 0.78);
+    font-size: 0.8rem;
+  }
+
+  .welcome-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    overflow: auto;
+    padding: 2.4rem 2.2rem 2.1rem;
+  }
+
+  .welcome-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pink2);
+    margin-bottom: 0.7rem;
+  }
+
+  .welcome-body h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.9rem;
+    background: linear-gradient(135deg, #fff 20%, var(--pink2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .welcome-body p {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    max-width: 38ch;
+  }
+
+  .welcome-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin-bottom: 1.6rem;
+  }
+
+  .welcome-pills li {
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 62, 142, 0.28);
+    background: rgba(255, 62, 142, 0.08);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .welcome-cta {
+    min-width: 210px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.86rem;
+  }
+
+  .welcome-cta svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .welcome-skip {
+    padding: 0.7rem 0.4rem;
+  }
+
+  @keyframes welcomeKen {
+    from { transform: scale(1.04) translateY(0); }
+    to { transform: scale(1.1) translateY(-8px); }
+  }
+
+  @keyframes welcomePulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+    100% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+  }
+
+  @media (max-width: 760px) {
+    .welcome-overlay {
+      padding: 0.75rem;
+      align-items: end;
+    }
+
+    .welcome-modal {
+      grid-template-columns: 1fr;
+      grid-template-rows: 260px minmax(0, 1fr);
+      height: min(680px, calc(100dvh - 1.5rem));
+      max-height: calc(100dvh - 1.5rem);
+      border-radius: 24px 24px 18px 18px;
+    }
+
+    .welcome-photo {
+      height: 260px;
+    }
+
+    .welcome-photo img {
+      object-position: 12% 0%;
+    }
+
+    .welcome-body {
+      padding: 1.35rem 1.2rem 1.25rem;
+    }
+
+    .welcome-body h2 {
+      font-size: 1.55rem;
+    }
+
+    .welcome-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .welcome-cta,
+    .welcome-skip {
+      width: 100%;
+    }
+  }
+
+  @media (max-height: 720px) and (min-width: 761px) {
+    .welcome-body {
+      padding: 1.5rem 1.6rem 1.35rem;
+    }
+
+    .welcome-body h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .welcome-body p {
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .welcome-pills {
+      margin-bottom: 1.1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-overlay,
+    .welcome-modal,
+    .welcome-close,
+    .welcome-photo img,
+    .welcome-live::before {
+      animation: none;
+      transition: none;
+    }
+
+    .welcome-photo img {
+      transform: none;
+    }
+  }
+</style>

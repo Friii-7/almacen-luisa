@@ -8,6 +8,7 @@ import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import CoachRoles from '../components/CoachRoles.astro';
 import KeywordCloud from '../components/KeywordCloud.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
+import WelcomeModal from '../components/WelcomeModal.astro';
 import { trainingServices } from '../data/training';
 import { trainingPlans } from '../data/plans';
 import { coach, beforeAfterResults } from '../data/coach';
@@ -16,6 +17,7 @@ import { whatsappLink } from '../data/social';
 ---
 
 <Layout title="Inicio">
+  <WelcomeModal />
   <HeroCarousel />
 
   <KeywordCloud />
