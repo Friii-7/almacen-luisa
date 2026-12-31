@@ -1,0 +1,1063 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Formulario de alimentación"
+  description="Prototipo temporal para registrar el perfil de alimentación de cada cliente: peso, estatura, objetivo, actividad y preferencias."
+>
+  <section class="page-hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="hero-eyebrow">Prototipo temporal</span>
+        <h1>Formulario de alimentación</h1>
+        <p>Registra el perfil de cada cliente, revísalo en la tabla y edítalo o elimínalo cuando lo necesites.</p>
+      </div>
+      <div class="hero-pills">
+        <span>Datos en este navegador</span>
+        <span>Sin base de datos</span>
+        <span>Listo para presentar</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container stats-grid" id="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">Registros</span>
+        <strong id="stat-total">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Masa muscular</span>
+        <strong id="stat-masa">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Tejido graso</span>
+        <strong id="stat-grasa">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">IMC promedio</span>
+        <strong id="stat-imc">—</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="container workspace-grid">
+      <div class="form-card">
+        <div class="card-head">
+          <div>
+            <h2 id="form-title">Mi perfil</h2>
+            <p id="form-subtitle">Completa los datos para armar el menú</p>
+          </div>
+          <span class="mode-badge" id="mode-badge">Nuevo registro</span>
+        </div>
+
+        <form id="perfil-form" novalidate>
+          <input type="hidden" id="registro-id" />
+
+          <div class="form-row two">
+            <div class="form-group">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Pérez" required />
+            </div>
+            <div class="form-group">
+              <label for="telefono">WhatsApp</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" required />
+            </div>
+          </div>
+
+          <div class="form-row three">
+            <div class="form-group">
+              <label for="peso">Peso (kg)</label>
+              <input type="number" id="peso" name="peso" placeholder="60" min="30" max="300" step="0.1" required />
+            </div>
+            <div class="form-group">
+              <label for="estatura">Estatura (cm)</label>
+              <input type="number" id="estatura" name="estatura" placeholder="156" min="100" max="230" required />
+            </div>
+            <div class="form-group">
+              <label for="edad">Edad en años</label>
+              <input type="number" id="edad" name="edad" placeholder="Por completar" min="14" max="99" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">Sexo</span>
+            <div class="chip-row" role="radiogroup" aria-label="Sexo">
+              <label class="chip">
+                <input type="radio" name="sexo" value="Mujer" required />
+                <span>Mujer</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="sexo" value="Hombre" />
+                <span>Hombre</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="imc-preview" id="imc-preview" hidden>
+            <div>
+              <span>IMC estimado</span>
+              <strong id="imc-value">—</strong>
+            </div>
+            <em id="imc-label">Completa peso y estatura</em>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">Actividad física</span>
+            <div class="option-grid" role="radiogroup" aria-label="Actividad física">
+              <label class="option-card">
+                <input type="radio" name="actividad" value="3 días a la semana" required />
+                <strong>3 días</strong>
+                <span>a la semana</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="actividad" value="4-5 días a la semana" />
+                <strong>4-5 días</strong>
+                <span>a la semana</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="actividad" value="6-7 días a la semana" />
+                <strong>6-7 días</strong>
+                <span>a la semana</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">Mi objetivo</span>
+            <div class="option-grid two" role="radiogroup" aria-label="Mi objetivo">
+              <label class="option-card accent">
+                <input type="radio" name="objetivo" value="Aumentar masa muscular" required />
+                <strong>Aumentar masa muscular</strong>
+                <span>Más fuerza y volumen</span>
+              </label>
+              <label class="option-card accent">
+                <input type="radio" name="objetivo" value="Disminuir tejido graso" />
+                <strong>Disminuir tejido graso</strong>
+                <span>Definición y control</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="preferencia">Preferencia</label>
+            <select id="preferencia" name="preferencia" required>
+              <option value="" disabled selected>Elige una preferencia</option>
+              <option value="Menú variado">Menú variado</option>
+              <option value="Alta en proteína">Alta en proteína</option>
+              <option value="Vegetariana">Vegetariana</option>
+              <option value="Vegana">Vegana</option>
+              <option value="Sin lácteos">Sin lácteos</option>
+              <option value="Sin gluten">Sin gluten</option>
+            </select>
+          </div>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="merienda" name="merienda" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+            <span>Mostrar merienda opcional</span>
+          </label>
+
+          <div class="form-group">
+            <label for="restricciones">Restricciones o alergias</label>
+            <textarea
+              id="restricciones"
+              name="restricciones"
+              rows="3"
+              placeholder="Anótalas para revisar el menú"
+            ></textarea>
+            <small>Este campo es un recordatorio. El menú se revisa con Luisa.</small>
+          </div>
+
+          <p class="form-error" id="form-error" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Guardar perfil</button>
+            <button type="button" class="btn btn-outline" id="cancel-edit" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-card">
+        <div class="card-head table-head">
+          <div>
+            <h2>Registros guardados</h2>
+            <p>Tabla temporal para revisar, editar o eliminar perfiles</p>
+          </div>
+          <div class="table-tools">
+            <input type="search" id="buscar" placeholder="Buscar por nombre o WhatsApp" />
+            <button type="button" class="btn btn-outline btn-sm" id="cargar-ejemplos">Cargar ejemplos</button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <strong>Aún no hay perfiles</strong>
+          <p>Completa el formulario o carga los ejemplos de Farzin y Luisa.</p>
+        </div>
+
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Perfil</th>
+                <th>Actividad</th>
+                <th>Objetivo</th>
+                <th>Preferencia</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="registros-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: 3.25rem 0 2.25rem;
+    border-bottom: 1px solid var(--color-border);
+    background:
+      radial-gradient(circle at top right, rgba(255, 62, 142, 0.16), transparent 36%),
+      var(--color-surface);
+  }
+
+  .hero-wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: flex-end;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink2);
+    margin-bottom: 0.75rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.85rem, 4vw, 2.7rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    max-width: 560px;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+
+  .hero-pills span {
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .stats-section {
+    padding: 1.5rem 0 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+  }
+
+  .stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+  }
+
+  .stat-label {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-card strong {
+    font-size: 1.7rem;
+    font-weight: 800;
+  }
+
+  .workspace {
+    padding: 1.5rem 0 3.5rem;
+  }
+
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .form-card,
+  .table-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.35rem;
+  }
+
+  .card-head h2 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+
+  .card-head p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .mode-badge {
+    flex-shrink: 0;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 62, 142, 0.12);
+    color: var(--pink2);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .form-row.two {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-row.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .form-group {
+    margin-bottom: 1.15rem;
+  }
+
+  .form-group label,
+  .group-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+    color: var(--color-text-muted);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select,
+  .table-tools input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23b3a9b1' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .form-group select option {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus,
+  .table-tools input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(255, 62, 142, 0.15);
+  }
+
+  .form-group small {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--color-text-dim);
+    font-size: 0.78rem;
+  }
+
+  .chip-row,
+  .option-grid {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .chip-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .option-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .option-grid.two {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .form-group label.chip,
+  .form-group label.option-card,
+  .chip,
+  .option-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.85rem 0.9rem;
+    border-radius: 14px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .chip {
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    font-weight: 700;
+  }
+
+  .chip input,
+  .option-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-card strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+
+  .option-card span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+  }
+
+  .chip:hover,
+  .option-card:hover,
+  .chip:has(input:checked),
+  .option-card:has(input:checked) {
+    border-color: var(--color-accent);
+    background: rgba(255, 62, 142, 0.08);
+    box-shadow: 0 0 0 3px rgba(255, 62, 142, 0.12);
+  }
+
+  .imc-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: -0.2rem 0 1.15rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 62, 142, 0.12), rgba(245, 197, 66, 0.08));
+    border: 1px solid rgba(255, 62, 142, 0.22);
+  }
+
+  .imc-preview span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .imc-preview strong {
+    font-size: 1.45rem;
+  }
+
+  .imc-preview em {
+    font-style: normal;
+    color: var(--gold2);
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.2rem 0 1.2rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .toggle-row input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .toggle-ui {
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    background: #2a2430;
+    border: 1px solid var(--color-border);
+    position: relative;
+    flex-shrink: 0;
+    transition: background var(--transition);
+  }
+
+  .toggle-ui::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform var(--transition);
+  }
+
+  .toggle-row input:checked + .toggle-ui {
+    background: var(--pink);
+  }
+
+  .toggle-row input:checked + .toggle-ui::after {
+    transform: translateX(20px);
+  }
+
+  .form-error {
+    color: #ff8a80;
+    font-size: 0.88rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .form-actions .btn {
+    flex: 1;
+  }
+
+  .table-head {
+    flex-direction: column;
+  }
+
+  .table-tools {
+    display: flex;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .btn-sm {
+    padding: 0.7rem 0.95rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    padding: 2.4rem 1rem;
+    text-align: center;
+    border: 1px dashed var(--color-border);
+    border-radius: 16px;
+    color: var(--color-text-muted);
+  }
+
+  .empty-state strong {
+    display: block;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.85rem 0.7rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+    font-size: 0.88rem;
+  }
+
+  th {
+    color: var(--color-text-muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  td strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+
+  td small {
+    color: var(--color-text-muted);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .pill.masa {
+    color: var(--gold2);
+    border-color: rgba(245, 197, 66, 0.3);
+  }
+
+  .pill.grasa {
+    color: var(--pink2);
+    border-color: rgba(255, 62, 142, 0.3);
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .icon-action {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-radius: 10px;
+    padding: 0.4rem 0.65rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .icon-action:hover {
+    border-color: var(--pink2);
+    color: var(--pink2);
+  }
+
+  .icon-action.danger:hover {
+    border-color: var(--color-danger);
+    color: #ff8a80;
+  }
+
+  @media (max-width: 1100px) {
+    .hero-wrap {
+      grid-template-columns: 1fr;
+      display: grid;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-pills {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .form-row.two,
+    .form-row.three,
+    .option-grid,
+    .option-grid.two,
+    .chip-row,
+    .table-tools,
+    .form-actions {
+      grid-template-columns: 1fr;
+      display: grid;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'training-alimentacion-registros';
+
+  const form = document.getElementById('perfil-form');
+  const formTitle = document.getElementById('form-title');
+  const formSubtitle = document.getElementById('form-subtitle');
+  const modeBadge = document.getElementById('mode-badge');
+  const submitBtn = document.getElementById('submit-btn');
+  const cancelEdit = document.getElementById('cancel-edit');
+  const formError = document.getElementById('form-error');
+  const registroId = document.getElementById('registro-id');
+  const emptyState = document.getElementById('empty-state');
+  const tableWrap = document.getElementById('table-wrap');
+  const tbody = document.getElementById('registros-body');
+  const buscar = document.getElementById('buscar');
+  const imcPreview = document.getElementById('imc-preview');
+  const imcValue = document.getElementById('imc-value');
+  const imcLabel = document.getElementById('imc-label');
+
+  const examples = [
+    {
+      id: 'demo-farzin',
+      nombre: 'Farzin',
+      telefono: '+57 300 111 2233',
+      peso: 78,
+      estatura: 175,
+      edad: 28,
+      sexo: 'Hombre',
+      actividad: '4-5 días a la semana',
+      objetivo: 'Aumentar masa muscular',
+      preferencia: 'Alta en proteína',
+      merienda: true,
+      restricciones: '',
+      createdAt: Date.now() - 86400000,
+    },
+    {
+      id: 'demo-luisa',
+      nombre: 'Luisa',
+      telefono: '+57 301 444 5566',
+      peso: 60,
+      estatura: 156,
+      edad: 27,
+      sexo: 'Mujer',
+      actividad: '6-7 días a la semana',
+      objetivo: 'Disminuir tejido graso',
+      preferencia: 'Menú variado',
+      merienda: true,
+      restricciones: '',
+      createdAt: Date.now() - 43200000,
+    },
+  ];
+
+  const OLD_DEMO_IDS = ['demo-1', 'demo-2', 'demo-3'];
+
+  function loadRecords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveRecords(records) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }
+
+  function seedExamplesIfNeeded() {
+    const records = loadRecords();
+    const onlyOldDemos = records.length > 0 && records.every((item) => OLD_DEMO_IDS.includes(item.id));
+    if (!records.length || onlyOldDemos) {
+      saveRecords(examples);
+    }
+  }
+
+  function calcImc(peso, estatura) {
+    const kg = Number(peso);
+    const cm = Number(estatura);
+    if (!kg || !cm) return null;
+    return kg / Math.pow(cm / 100, 2);
+  }
+
+  function imcCategory(imc) {
+    if (imc == null) return 'Completa peso y estatura';
+    if (imc < 18.5) return 'Bajo peso';
+    if (imc < 25) return 'Peso saludable';
+    if (imc < 30) return 'Sobrepeso';
+    return 'Obesidad';
+  }
+
+  function updateImcPreview() {
+    const peso = document.getElementById('peso').value;
+    const estatura = document.getElementById('estatura').value;
+    const imc = calcImc(peso, estatura);
+    if (imc == null) {
+      imcPreview.hidden = true;
+      return;
+    }
+    imcPreview.hidden = false;
+    imcValue.textContent = imc.toFixed(1);
+    imcLabel.textContent = imcCategory(imc);
+  }
+
+  function getRadio(name) {
+    return form.querySelector(`input[name="${name}"]:checked`)?.value || '';
+  }
+
+  function setRadio(name, value) {
+    const input = form.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (input) input.checked = true;
+  }
+
+  function resetForm() {
+    form.reset();
+    registroId.value = '';
+    formTitle.textContent = 'Mi perfil';
+    formSubtitle.textContent = 'Completa los datos para armar el menú';
+    modeBadge.textContent = 'Nuevo registro';
+    submitBtn.textContent = 'Guardar perfil';
+    cancelEdit.hidden = true;
+    formError.hidden = true;
+    imcPreview.hidden = true;
+  }
+
+  function showError(message) {
+    formError.hidden = false;
+    formError.textContent = message;
+  }
+
+  function collectForm() {
+    return {
+      nombre: document.getElementById('nombre').value.trim(),
+      telefono: document.getElementById('telefono').value.trim(),
+      peso: Number(document.getElementById('peso').value),
+      estatura: Number(document.getElementById('estatura').value),
+      edad: Number(document.getElementById('edad').value),
+      sexo: getRadio('sexo'),
+      actividad: getRadio('actividad'),
+      objetivo: getRadio('objetivo'),
+      preferencia: document.getElementById('preferencia').value,
+      merienda: document.getElementById('merienda').checked,
+      restricciones: document.getElementById('restricciones').value.trim(),
+    };
+  }
+
+  function validate(data) {
+    if (!data.nombre || !data.telefono) return 'Completa nombre y WhatsApp.';
+    if (!data.peso || !data.estatura || !data.edad) return 'Completa peso, estatura y edad.';
+    if (!data.sexo) return 'Selecciona el sexo.';
+    if (!data.actividad) return 'Selecciona la actividad física.';
+    if (!data.objetivo) return 'Selecciona el objetivo.';
+    if (!data.preferencia) return 'Selecciona una preferencia.';
+    return '';
+  }
+
+  function fillForm(record) {
+    registroId.value = record.id;
+    document.getElementById('nombre').value = record.nombre;
+    document.getElementById('telefono').value = record.telefono;
+    document.getElementById('peso').value = record.peso;
+    document.getElementById('estatura').value = record.estatura;
+    document.getElementById('edad').value = record.edad;
+    setRadio('sexo', record.sexo);
+    setRadio('actividad', record.actividad);
+    setRadio('objetivo', record.objetivo);
+    document.getElementById('preferencia').value = record.preferencia;
+    document.getElementById('merienda').checked = Boolean(record.merienda);
+    document.getElementById('restricciones').value = record.restricciones || '';
+    formTitle.textContent = 'Editar perfil';
+    formSubtitle.textContent = `Actualizando a ${record.nombre}`;
+    modeBadge.textContent = 'Editando';
+    submitBtn.textContent = 'Guardar cambios';
+    cancelEdit.hidden = false;
+    formError.hidden = true;
+    updateImcPreview();
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderStats(records) {
+    document.getElementById('stat-total').textContent = String(records.length);
+    document.getElementById('stat-masa').textContent = String(
+      records.filter((item) => item.objetivo === 'Aumentar masa muscular').length
+    );
+    document.getElementById('stat-grasa').textContent = String(
+      records.filter((item) => item.objetivo === 'Disminuir tejido graso').length
+    );
+    const imcs = records
+      .map((item) => calcImc(item.peso, item.estatura))
+      .filter((value) => value != null);
+    document.getElementById('stat-imc').textContent = imcs.length
+      ? (imcs.reduce((sum, value) => sum + value, 0) / imcs.length).toFixed(1)
+      : '—';
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  function renderTable() {
+    const query = buscar.value.trim().toLowerCase();
+    const records = loadRecords().filter((item) => {
+      if (!query) return true;
+      return `${item.nombre} ${item.telefono}`.toLowerCase().includes(query);
+    });
+    const allRecords = loadRecords();
+
+    renderStats(allRecords);
+
+    if (!allRecords.length) {
+      emptyState.hidden = false;
+      tableWrap.hidden = true;
+      tbody.innerHTML = '';
+      return;
+    }
+
+    emptyState.hidden = true;
+    tableWrap.hidden = false;
+
+    if (!records.length) {
+      tbody.innerHTML = `<tr><td colspan="6">No hay coincidencias para esa búsqueda.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = records
+      .map((item) => {
+        const imc = calcImc(item.peso, item.estatura);
+        const objetivoClass = item.objetivo === 'Aumentar masa muscular' ? 'masa' : 'grasa';
+        return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(item.nombre)}</strong>
+              <small>${escapeHtml(item.telefono)}</small>
+            </td>
+            <td>
+              <strong>${escapeHtml(item.peso)} kg · ${escapeHtml(item.estatura)} cm</strong>
+              <small>${escapeHtml(item.edad)} años · ${escapeHtml(item.sexo)} · IMC ${imc ? imc.toFixed(1) : '—'}</small>
+            </td>
+            <td>${escapeHtml(item.actividad)}</td>
+            <td><span class="pill ${objetivoClass}">${escapeHtml(item.objetivo)}</span></td>
+            <td>
+              ${escapeHtml(item.preferencia)}
+              <small>${item.merienda ? 'Con merienda' : 'Sin merienda'}${item.restricciones ? ` · ${escapeHtml(item.restricciones)}` : ''}</small>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="icon-action" data-edit="${escapeHtml(item.id)}">Editar</button>
+                <button type="button" class="icon-action danger" data-delete="${escapeHtml(item.id)}">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = collectForm();
+    const error = validate(data);
+    if (error) {
+      showError(error);
+      return;
+    }
+
+    const records = loadRecords();
+    const currentId = registroId.value;
+
+    if (currentId) {
+      const index = records.findIndex((item) => item.id === currentId);
+      if (index >= 0) {
+        records[index] = { ...records[index], ...data };
+      }
+    } else {
+      records.unshift({
+        id: crypto.randomUUID ? crypto.randomUUID() : `reg-${Date.now()}`,
+        ...data,
+        createdAt: Date.now(),
+      });
+    }
+
+    saveRecords(records);
+    resetForm();
+    renderTable();
+  });
+
+  cancelEdit?.addEventListener('click', resetForm);
+
+  tbody?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    const editId = target.getAttribute('data-edit');
+    const deleteId = target.getAttribute('data-delete');
+    const records = loadRecords();
+
+    if (editId) {
+      const record = records.find((item) => item.id === editId);
+      if (record) fillForm(record);
+    }
+
+    if (deleteId) {
+      const record = records.find((item) => item.id === deleteId);
+      if (!record) return;
+      const confirmed = window.confirm(`¿Eliminar el perfil de ${record.nombre}?`);
+      if (!confirmed) return;
+      saveRecords(records.filter((item) => item.id !== deleteId));
+      if (registroId.value === deleteId) resetForm();
+      renderTable();
+    }
+  });
+
+  document.getElementById('cargar-ejemplos')?.addEventListener('click', () => {
+    const records = loadRecords();
+    if (records.length && !window.confirm('Esto reemplaza los registros actuales por los ejemplos de Farzin y Luisa. ¿Continuar?')) {
+      return;
+    }
+    saveRecords(examples);
+    resetForm();
+    renderTable();
+  });
+
+  buscar?.addEventListener('input', renderTable);
+  document.getElementById('peso')?.addEventListener('input', updateImcPreview);
+  document.getElementById('estatura')?.addEventListener('input', updateImcPreview);
+
+  seedExamplesIfNeeded();
+  renderTable();
+</script>
